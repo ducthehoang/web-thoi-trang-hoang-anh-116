@@ -1,0 +1,45 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# NuGet Packages
+packages/
+*.nupkg
+
+# Archive files
+*.rar
+*.zip
+*.7z
+
+# SQL files (optional - remove if you want to include them)
+# *.sql
+
+# Upgrade logs
+UpgradeLog*.htm
+
+# Cursor IDE
+.cursor/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temp files
+*.tmp
+*.bak
+*.swp
+~$*

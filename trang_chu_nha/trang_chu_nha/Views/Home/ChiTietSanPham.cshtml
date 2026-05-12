@@ -1,0 +1,209 @@
+
+@{
+    ViewBag.Title = "Chi Ti&#7871;t S&#7843;n Ph&#7849;m";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = "SHOP";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/chitietsanpham.css")" />
+
+@if (Session["UserId"] != null)
+{
+    <input type="hidden" id="currentUserId" value="@Session["UserId"]" />
+}
+
+@Html.Partial("_HeaderNav")
+
+<main class="product-detail-container">
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="product-detail-wrapper">
+            <!-- Product Image -->
+            <div class="product-image-container">
+                @if (ViewBag.Product != null)
+                {
+                    <img id="productImage" src="@ViewBag.Product["image"]" alt="@ViewBag.Product["name"]" class="product-main-image" />
+                }
+                else
+                {
+                    <img id="productImage" src="" alt="Product Image" class="product-main-image" />
+                }
+            </div>
+            
+            <!-- Product Info -->
+            <div class="product-info-container">
+                @if (ViewBag.Product != null)
+                {
+                    <h1 id="productName" class="product-title">@ViewBag.Product["name"]</h1>
+                    <div id="productPrice" class="product-price">
+                        <span class="price-current" id="priceCurrent">@ViewBag.Product["price"]₫</span>
+                        <span class="price-old" id="priceOld" style="display:none;"></span>
+                    </div>
+                }
+                else
+                {
+                    <h1 id="productName" class="product-title">T&#234;n S&#7843;n Ph&#7849;m</h1>
+                    <div id="productPrice" class="product-price">
+                        <span class="price-current" id="priceCurrent">0&#8363;</span>
+                        <span class="price-old" id="priceOld" style="display:none;"></span>
+                    </div>
+                }
+                
+                <!-- Size Selection -->
+                <div class="size-selection" id="sizeSelection">
+                    <h3>K&#237;ch th&#432;&#7899;c:</h3>
+                    <div class="size-options" id="sizeOptions">
+                        <div class="size-loading">Đang t&#7843;i t&#7893;n kho...</div>
+                    </div>
+                    <div class="size-stock-indicator" id="sizeStockIndicator"></div>
+                </div>
+                
+                <!-- Quantity Selection -->
+                <div class="quantity-selection">
+                    <h3>S&#7889; l&#432;&#7907;ng:</h3>
+                    <div class="quantity-controls">
+                        <button type="button" class="quantity-btn" id="decreaseQty">-</button>
+                        <input type="number" id="quantity" value="1" min="1" max="10" class="quantity-input" />
+                        <button type="button" class="quantity-btn" id="increaseQty">+</button>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="product-actions">
+                    <button class="add-to-cart-btn" id="addToCartBtn">
+                        <span class="btn-icon">🛒</span>
+                        Th&#234;m v&#224;o gi&#7887; h&#224;ng
+                    </button>
+                    <button class="buy-now-btn" id="buyNowBtn">
+                        <span class="btn-icon">💳</span>
+                        Mua ngay
+                    </button>
+                </div>
+                
+                <!-- Product Description -->
+                <div class="product-description">
+                    <h3>M&#244; t&#7843; s&#7843;n ph&#7849;m:</h3>
+                    <p id="productDescription">M&#244; t&#7843; chi ti&#7871;t v&#7873; s&#7843;n ph&#7849;m s&#7869; &#273;&#432;&#7907;c hi&#7875;n th&#7883; &#7903; &#273;&#226;y.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Related Products -->
+    <section class="related-products">
+        <h2>S&#7843;n ph&#7849;m li&#234;n quan</h2>
+        <div class="related-products-grid" id="relatedProductsGrid">
+            <!-- Related products will be loaded here -->
+        </div>
+    </section>
+    
+    <!-- Product Comments Section -->
+    <section class="product-comments-section">
+        <h2>Đ&#225;nh gi&#225; v&#224; b&#236;nh lu&#7853;n</h2>
+        
+        <!-- Comment Form -->
+        <div class="comment-form-container">
+            <h3>Vi&#7871;t đ&#225;nh gi&#225; của b&#7841;n</h3>
+            @if (Session["UserId"] == null)
+            {
+                <div class="alert alert-info" style="padding: 20px; background-color: #e3f2fd; border-left: 4px solid #2196f3; margin-bottom: 20px; border-radius: 4px;">
+                    <h4 style="margin-top: 0; color: #1976d2;">Vui lòng đăng nhập</h4>
+                    <p style="margin-bottom: 10px;">Bạn cần đăng nhập để có thể đánh giá sản phẩm.</p>
+                    <a href="@Url.Action("DangNhap", "Home")" class="btn-primary" style="display: inline-block; padding: 10px 20px; background-color: #2196f3; color: white; text-decoration: none; border-radius: 4px;">Đăng nhập ngay</a>
+                </div>
+            }
+            else
+            {
+                <form id="commentForm" enctype="multipart/form-data">
+                    <div class="comment-form-row">
+                        <div class="comment-form-group">
+                            <label for="commentRating">Đ&#225;nh gi&#225; *</label>
+                            <div class="rating-input" id="ratingInput">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                            <input type="hidden" id="commentRating" name="rating" value="0" required />
+                        </div>
+                    </div>
+                    
+                    <div class="comment-form-group">
+                        <label for="commentText">N&#7897;i dung b&#236;nh lu&#7853;n *</label>
+                        <div class="comment-text-wrapper">
+                            <textarea id="commentText" name="comment" rows="3" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm này..." required></textarea>
+                            <div class="comment-media-upload">
+                                <div class="upload-buttons">
+                                    <input type="file" id="commentImages" name="images" accept="image/*" multiple />
+                                    <label for="commentImages" class="upload-label">
+                                        <span class="upload-icon">📷</span>
+                                        <span class="upload-text">Ảnh (tối đa 5)</span>
+                                    </label>
+                                    <input type="file" id="commentVideo" name="video" accept="video/*" />
+                                    <label for="commentVideo" class="upload-label">
+                                        <span class="upload-icon">🎥</span>
+                                        <span class="upload-text">Video (tối đa 30s)</span>
+                                    </label>
+                                </div>
+                                <div class="media-preview-container" id="mediaPreviewContainer"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-comment-btn">Gửi đánh giá</button>
+                </form>
+            }
+        </div>
+        
+        <!-- Comments List -->
+        <div class="comments-list-container">
+            <h3 id="commentsCount">Đánh giá (0)</h3>
+            <div id="commentsList" class="comments-list">
+                <div class="loading-comments">Đang tải bình luận...</div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="payment-modal" style="display: none;">
+    <div class="payment-modal-content">
+        <div class="payment-header">
+            <h2>Thanh To&#225;n</h2>
+            <button class="payment-close" id="paymentClose">&times;</button>
+        </div>
+        
+        <div class="payment-body">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h3>Th&#244;ng tin &#273;&#417;n h&#224;ng</h3>
+                <div class="summary-item">
+                    <span>T&#234;n s&#7843;n ph&#7849;m:</span>
+                    <span id="paymentProductName">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>K&#237;ch th&#432;&#7899;c:</span>
+                    <span id="paymentSize">M</span>
+                </div>
+                <div class="summary-item">
+                    <span>S&#7889; l&#432;&#7907;ng:</span>
+                    <span id="paymentQuantity">1</span>
+                </div>
+                <div class="summary-item total">
+                    <span>T&#7893;ng c&#7897;ng:</span>
+                    <span id="paymentTotal">0&#8363;</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-footer">
+            <button id="confirmOrder" class="confirm-payment-btn">X&#225;c nh&#7853;n</button>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/chitietsanpham.js?v=" + DateTime.Now.Ticks)"></script>
+}
+

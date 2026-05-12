@@ -1,0 +1,282 @@
+﻿@{
+    ViewBag.Title = "M&#7898;I";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = "M&#7898;I";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/new.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<main class="new-page">
+    <section class="new-banner">
+        <video class="new-banner-video" muted autoplay loop playsinline>
+            <source src="@Url.Content("~/Content/image/jennie_new.mp4")" type="video/mp4" />
+        </video>
+    </section>
+
+    <!-- Story + CTA -->
+    <section class="new-story">
+        <h2 class="ns-title">4EVER Bộ Sưu Tập Mới</h2>
+        <p class="ns-sub">Khám phá concept mới nhất – chất liệu bền bỉ, form hiện đại, đúng tinh thần streetwear.</p>
+        <div class="ns-ctas">
+            <a class="btn primary" href="@Url.Action("SanPham","Home")">Khám phá</a>
+            <a class="btn secondary" href="#lookbook">Bộ Sưu Tập</a>
+        </div>
+    </section>
+
+    <!-- Lookbook grid -->
+    <section class="new-lookbook" id="lookbook">
+        <div class="lb-grid">
+            <div class="lb-item" data-look="1">
+                <img src="~/Content/image/new22.jpg" alt="Look 1" class="lb-img">
+            </div>
+            <div class="lb-item" data-look="2">
+                <img src="/Content/image/new3.jpg" alt="Look 2" class="lb-img">
+            </div>
+            <div class="lb-item" data-look="3">
+                <img src="/Content/image/carr5.png" alt="Look 3" class="lb-img">
+            </div>
+            <div class="lb-item" data-look="4">
+                <img src="/Content/image/barr7.png" alt="Look 4" class="lb-img">
+            </div>
+            <div class="lb-item" data-look="5">
+                <img src="/Content/image/barr8.png" alt="Look 5" class="lb-img">
+            </div>
+            <div class="lb-item" data-look="6">
+                <img src="/Content/image/barr9.png" alt="Look 6" class="lb-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Look Detail Section -->
+    <section class="look-detail-section" id="lookDetailSection" style="display: none;">
+        <div class="look-detail-container">
+            <button class="look-back-btn" id="lookBackBtn"></button>
+            
+            <!-- Main Look Section -->
+            <section class="look-main">
+                <div class="look-image">
+                    <img id="lookMainImg" src="" alt="Look Image">
+                </div>
+                <div class="look-info">
+                    <h2 id="lookTitle" class="look-title"></h2>
+                    <p id="lookDescription" class="look-description"></p>
+                </div>
+            </section>
+
+            <!-- Behind the Design Section -->
+            <section class="behind-design">
+                <div class="behind-content">
+                    <h3 class="section-title">Đằng Sau Thiết Kế</h3>
+                    <p id="behindText" class="behind-text"></p>
+                </div>
+                <div class="behind-image">
+                    <img id="behindImg" src="" alt="Behind Design">
+                </div>
+            </section>
+
+            <!-- Styling Tips Section -->
+            <section class="styling-tips">
+                <div class="styling-image">
+                    <img id="stylingImg" src="" alt="Styling Tips">
+                </div>
+                <div class="styling-content">
+                    <h3 class="section-title">Gợi Ý Phối Đồ</h3>
+                    <p id="stylingText" class="styling-text"></p>
+                </div>
+            </section>
+
+            <!-- Related Products Section -->
+            <section class="related-products">
+                <h3 class="section-title">Sản phẩm liên quan</h3>
+                <div class="related-grid" id="relatedGrid">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </section>
+
+</main>
+
+@section scripts {
+<script src="@Url.Content("~/Scripts/new.js")"></script>
+<script>
+// Look data for each look
+const lookData = {
+    1: {
+        title: "4EVER New Arrivals",
+        description: "Sự kết hợp táo bạo giữa áo cổ lọ đen ôm sát và váy da mini cá tính, được làm mềm đi bởi chi tiết nhún bèo, xếp tầng màu trắng kem. Đôi tất lửng mỏng và giày loafer đính đá tạo điểm nhấn thời thượng.",
+        behindText: "Lấy cảm hứng từ phong cách Y2K đang thịnh hành, bộ sưu tập này kết hợp sự táo bạo của thời trang đường phố với nét tinh tế của haute couture. Mỗi chi tiết đều được chăm chút tỉ mỉ để tạo nên một tuyên ngôn thời trang độc đáo.",
+        behindImg: "/Content/image/new22_b.jpg",
+        stylingText: "Phối với giày sneaker trắng để tạo vẻ trẻ trung, năng động. Thêm áo khoác denim để cân bằng giữa cá tính và nữ tính. Phụ kiện dây chuyền mảnh sẽ tôn lên vẻ sang trọng.",
+        stylingImg: "/Content/image/bts2.jpg",
+        relatedProducts: [
+            { id: 6, name: "", price: "", image: "" },
+            { id: 24, name: "", price: "", image: "" }
+        ]
+    },
+    2: {
+        title: "4EVER Summer Pop",
+        description: "Tươi mới, rạng rỡ, và cực kỳ bắt mắt! Chiếc áo croptop dệt kim màu xanh lime nổi bật, kết hợp cùng quần jeans cạp cao tạo nên một outfit hoàn hảo cho ngày hè.",
+        behindText: "Cảm hứng từ những ngày hè rực rỡ, bộ sưu tập này mang đến năng lượng tích cực và sự tự tin cho người mặc. Màu sắc tươi sáng và thiết kế năng động phù hợp với lối sống hiện đại.",
+        behindImg: "/Content/image/new3.jpg",
+        stylingText: "Kết hợp với phụ kiện màu vàng để tạo sự tương phản thú vị. Chọn giày sneaker màu trắng để giữ vẻ trẻ trung. Thêm túi xách nhỏ màu pastel để hoàn thiện outfit.",
+        stylingImg: "/Content/image/new2.jpg",
+        relatedProducts: [
+            { id: 6, name: "", price: "", image: "" },
+            { id: 24, name: "", price: "", image: "" }
+        ]
+    },
+    3: {
+        title: "Night Out Essentials",
+        description: "Phong cách tối giản nhưng thời thượng, hoàn hảo cho những buổi tối đi chơi. Thiết kế unisex, phù hợp mọi lứa tuổi với chất liệu cao cấp.",
+        behindText: "Được thiết kế dành cho những người yêu thích phong cách tối giản nhưng không kém phần sang trọng. Mỗi chi tiết đều được tính toán kỹ lưỡng để tạo nên sự cân bằng hoàn hảo.",
+        behindImg: "/Content/image/carr5.png",
+        stylingText: "Phối với áo khoác blazer để tăng thêm vẻ sang trọng. Chọn giày cao gót đen để tạo chiều cao. Thêm túi xách nhỏ màu đen để hoàn thiện look.",
+        stylingImg: "/Content/image/carr5.png",
+        relatedProducts: [
+            { id: 6, name: "", price: "", image: "" },
+            { id: 24, name: "", price: "", image: "" }
+        ]
+    },
+    4: {
+        title: "Street Vibes",
+        description: "Cảm hứng từ văn hóa đường phố, thiết kế năng động và trẻ trung. Màu sắc tươi sáng, dễ phối đồ và phù hợp với nhiều hoàn cảnh khác nhau.",
+        behindText: "Lấy cảm hứng từ văn hóa hip-hop và street art, bộ sưu tập này thể hiện tinh thần tự do và sáng tạo. Mỗi món đồ đều mang trong mình câu chuyện của đường phố.",
+        behindImg: "/Content/image/barr7.png",
+        stylingText: "Kết hợp với áo hoodie để tăng thêm vẻ street. Chọn giày sneaker màu sáng để tạo điểm nhấn. Thêm mũ snapback để hoàn thiện phong cách.",
+        stylingImg: "/Content/image/barr7.png",
+        relatedProducts: [
+            { id: 6, name: "", price: "", image: "" },
+            { id: 24, name: "", price: "", image: "" }
+        ]
+    },
+    5: {
+        title: "Minimalist Core",
+        description: "Tối giản nhưng không đơn điệu. Thiết kế clean, chất liệu cao cấp, phù hợp cho công sở và cuộc sống hàng ngày với phong cách thanh lịch.",
+        behindText: "Triết lý thiết kế tối giản được thể hiện qua từng đường cắt và chi tiết. Mỗi món đồ đều được tạo ra với mục đích tối đa hóa tính thực dụng mà không làm mất đi vẻ đẹp.",
+        behindImg: "/Content/image/barr8.png",
+        stylingText: "Phối với áo khoác dài để tạo chiều sâu. Chọn giày loafer để giữ vẻ thanh lịch. Thêm túi xách da màu nâu để tạo điểm nhấn.",
+        stylingImg: "/Content/image/barr8.png",
+        relatedProducts: [
+            { id: 6, name: "", price: "", image: "" },
+            { id: 24, name: "", price: "", image: "" }
+        ]
+    },
+    6: {
+        title: "Urban Explorer",
+        description: "Dành cho những người yêu thích khám phá thành phố. Thiết kế tiện dụng, chất liệu bền bỉ, phong cách cá tính phù hợp với lối sống năng động.",
+        behindText: "Được thiết kế dành cho những người luôn di chuyển và khám phá. Mỗi chi tiết đều được tính toán để đảm bảo sự thoải mái và tiện dụng trong mọi hoàn cảnh.",
+        behindImg: "/Content/image/barr9.png",
+        stylingText: "Kết hợp với áo khoác bomber để tăng thêm vẻ năng động. Chọn giày boot để phù hợp với mọi địa hình. Thêm ba lô nhỏ để hoàn thiện phong cách.",
+        stylingImg: "/Content/image/barr9.png",
+        relatedProducts: [
+            { id: 6, name: "", price: "", image: "" },
+            { id: 24, name: "", price: "", image: "" }
+        ]
+    }
+};
+
+// Look detail section functionality with smooth transitions
+(function(){
+    const lookbookSection = document.getElementById('lookbook');
+    const detailSection = document.getElementById('lookDetailSection');
+    const backBtn = document.getElementById('lookBackBtn');
+    const lookItems = document.querySelectorAll('.lb-item');
+    
+    // Open detail section when clicking on look item
+    lookItems.forEach(item => {
+        item.addEventListener('click', function(){
+            const lookNumber = this.getAttribute('data-look');
+            const data = lookData[lookNumber];
+            
+            if (data) {
+                // Populate detail content
+                document.getElementById('lookMainImg').src = this.querySelector('img').src;
+                document.getElementById('lookTitle').textContent = data.title;
+                document.getElementById('lookDescription').textContent = data.description;
+                document.getElementById('behindText').textContent = data.behindText;
+                document.getElementById('behindImg').src = data.behindImg;
+                document.getElementById('stylingText').textContent = data.stylingText;
+                document.getElementById('stylingImg').src = data.stylingImg;
+                
+                // Load related products
+                loadRelatedProducts(data.relatedProducts);
+                
+                // Smooth transition to detail section
+                lookbookSection.style.opacity = '0';
+                lookbookSection.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    lookbookSection.style.display = 'none';
+                    detailSection.style.display = 'block';
+                    detailSection.style.opacity = '0';
+                    detailSection.style.transform = 'translateY(20px)';
+                    
+                    // Trigger smooth fade in
+                    setTimeout(() => {
+                        detailSection.style.opacity = '1';
+                        detailSection.style.transform = 'translateY(0)';
+                    }, 50);
+                }, 300);
+            }
+        });
+    });
+    
+    // Back to lookbook section
+    backBtn.addEventListener('click', function(){
+        // Smooth transition back to lookbook
+        detailSection.style.opacity = '0';
+        detailSection.style.transform = 'translateY(-20px)';
+        
+        setTimeout(() => {
+            detailSection.style.display = 'none';
+            lookbookSection.style.display = 'block';
+            lookbookSection.style.opacity = '0';
+            lookbookSection.style.transform = 'translateY(-20px)';
+            
+            // Trigger smooth fade in
+            setTimeout(() => {
+                lookbookSection.style.opacity = '1';
+                lookbookSection.style.transform = 'translateY(0)';
+            }, 50);
+        }, 300);
+    });
+    
+    // Load related products from database
+    function loadRelatedProducts(products) {
+        const grid = document.getElementById('relatedGrid');
+        grid.innerHTML = '';
+        
+        // Load product data from database
+        fetch('/Home/GetAllProducts')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const allProducts = data.products;
+                    
+                    products.forEach(product => {
+                        const dbProduct = allProducts.find(p => p.id === product.id);
+                        if (dbProduct) {
+                            const productDiv = document.createElement('div');
+                            productDiv.className = 'related-product';
+                            productDiv.innerHTML = 
+                                '<a href="/Home/ChiTietSanPham?id=' + dbProduct.id + '" class="related-link">' +
+                                    '<img src="' + dbProduct.image + '" alt="' + dbProduct.name + '" class="related-img">' +
+                                    '<h4 class="related-name">' + dbProduct.name + '</h4>' +
+                                    '<p class="related-price">' + dbProduct.price.toLocaleString() + '₫</p>' +
+                                '</a>';
+                            grid.appendChild(productDiv);
+                        }
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error loading products:', error);
+                grid.innerHTML = '<p>Không thể tải sản phẩm liên quan</p>';
+            });
+    }
+})();
+</script>
+}

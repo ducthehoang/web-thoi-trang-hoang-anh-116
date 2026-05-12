@@ -1,0 +1,119 @@
+﻿@{
+    ViewBag.Title = "Feedback - 4EVER";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = "PH&#7842;N H&#7890;I";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/feedback.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<!-- Main Content -->
+<main class="feedback-main">
+    <div class="feedback-container">
+        <div class="feedback-header">
+            <h1>Gửi phản hồi cho chúng tôi</h1>
+            <p>Chia sẻ ý kiến của bạn để chúng tôi có thể cải thiện dịch vụ tốt hơn</p>
+        </div>
+        
+        <div class="feedback-form-wrapper">
+            @if (Session["UserId"] == null)
+            {
+                <div class="alert alert-info" style="padding: 20px; background-color: #e3f2fd; border-left: 4px solid #2196f3; margin-bottom: 20px; border-radius: 4px;">
+                    <h3 style="margin-top: 0; color: #1976d2;">Vui lòng đăng nhập</h3>
+                    <p style="margin-bottom: 10px;">Bạn cần đăng nhập để có thể đánh giá trang web.</p>
+                    <a href="@Url.Action("DangNhap", "Home")" class="btn-primary" style="display: inline-block; padding: 10px 20px; background-color: #2196f3; color: white; text-decoration: none; border-radius: 4px;">Đăng nhập ngay</a>
+                </div>
+            }
+            <form class="feedback-form" id="feedbackForm" method="post" action="@Url.Action("SubmitFeedback","Home")" style="@(Session["UserId"] == null ? "display: none;" : "")">
+                <div class="form-group">
+                    <label for="customerName">Họ và tên *</label>
+                    <input type="text" id="customerName" name="customerName" value="@((Session["FullName"] ?? Session["UserName"]) as string)" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email *</label>
+                    <input type="email" id="customerEmail" name="customerEmail" value="@((Session["Email"] ?? "") as string)" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="feedbackType">Loại phản hồi *</label>
+                    <select id="feedbackType" name="feedbackType" required>
+                        <option value="">Chọn loại phản hồi</option>
+                        <option value="product">Sản phẩm</option>
+                        <option value="service">Dịch vụ</option>
+                        <option value="shipping">Giao hàng</option>
+                        <option value="website">Website</option>
+                        <option value="other">Khác</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rating">Đánh giá tổng thể</label>
+                    <div class="rating-container">
+                        <div class="stars" id="ratingStars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <span class="rating-text" id="ratingText">Chưa đánh giá</span>
+                    </div>
+                    <input type="hidden" id="rating" name="rating" value="0" />
+                </div>
+                
+                <div class="form-group">
+                    <label for="feedbackMessage">Nội dung phản hồi *</label>
+                    <textarea id="feedbackMessage" name="feedbackMessage" rows="6" placeholder="Hãy chia sẻ chi tiết về trải nghiệm của bạn..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="subscribeNewsletter" name="subscribeNewsletter">
+                        <span class="checkmark"></span>
+                        Đăng ký nhận tin tức và ưu đãi từ 4EVER
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary" id="resetBtn">Làm mới</button>
+                    <button type="submit" class="btn-primary" id="submitBtn">Gửi phản hồi</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="feedback-info">
+            <h3>Thông tin liên hệ khác</h3>
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <div>
+                        <strong>Email:</strong>
+                        <p>feedback@4ever.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div>
+                        <strong>Hotline:</strong>
+                        <p>(028) 1234 5678</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <div>
+                        <strong>Địa chỉ:</strong>
+                        <p>151/59 Đ. Lê Văn Tiên, khu phố Đông Chiêu, Dĩ An, Bình Dương</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer removed; now provided by shared layout -->
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/feedback.js")"></script>
+}

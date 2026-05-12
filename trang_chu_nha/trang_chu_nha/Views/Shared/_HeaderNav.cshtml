@@ -1,0 +1,109 @@
+@{
+    var activeNav = (ViewBag.ActiveNav as string ?? string.Empty).ToUpperInvariant().Trim();
+    
+    // Helper function to check if a nav item should be active - exact match only
+    Func<string, string> navClass = key => {
+        if (string.IsNullOrEmpty(activeNav) || string.IsNullOrEmpty(key))
+            return string.Empty;
+        
+        var keyUpper = key.ToUpperInvariant().Trim();
+        
+        // Exact match only - no partial matches, case-insensitive
+        return (activeNav == keyUpper) ? "active" : string.Empty;
+    };
+    var isLogged = Session["UserName"] != null;
+    var accountLabel = isLogged ? Session["UserName"].ToString() : "T&#224;i kho&#7843;n";
+    var isPortalUser = false;
+    var portalFlag = Session["IsAdmin"] as bool?;
+    if (portalFlag.HasValue)
+    {
+        isPortalUser = portalFlag.Value;
+    }
+    var accountLinkUrl = isPortalUser ? Url.Action("Index", "Admin") : Url.Action("User", "Home");
+}
+
+<header class="header">
+    <div class="header-container">
+        <a href="@Url.Action("Index","Home")" class="logo">
+            <span>4EVER</span>
+        </a>
+        <nav>
+            <ul class="nav-menu">
+                @{
+                    var homeClass = (activeNav == "HOME" || activeNav == "TRANG CHỦ") ? "active" : "";
+                    var newClass = (activeNav == "NEW" || activeNav == "M&#7898;I") ? "active" : "";
+                    var shopClass = (activeNav == "SHOP" || activeNav == "C&#7916;A H&#192;NG") ? "active" : "";
+                    var saleoffClass = (activeNav == "SALEOFF" || activeNav == "GI&#7842;M GI&#193;") ? "active" : "";
+                    var aboutClass = (activeNav == "ABOUT" || activeNav == "VỀ CHÚNG TÔI") ? "active" : "";
+                    var feedbackClass = (activeNav == "FEEDBACK" || activeNav == "PH&#7842;N H&#7890;I") ? "active" : "";
+                }
+                <li class="@homeClass"><a href="@Url.Action("Index","Home")">@Html.Raw("TRANG CH&#7911;")</a></li>
+                <li class="@newClass"><a href="@Url.Action("New","Home")">M&#7898;I</a></li>
+                <li class="@shopClass"><a href="@Url.Action("SanPham","Home")">C&#7916;A H&#192;NG</a></li>
+                <li class="@saleoffClass"><a href="@Url.Action("SaleOff","Home")">GI&#7842;M GI&#193;</a></li>
+                <li class="@aboutClass"><a href="@Url.Action("AboutUs","Home")">@Html.Raw("V&#7872; CH&#250;NG T&#212;I")</a></li>
+                <li class="@feedbackClass"><a href="@Url.Action("Feedback","Home")">PH&#7842;N H&#7890;I</a></li>
+            </ul>
+            <div class="nav-search-wrapper">
+                <svg class="header-icon search-icon" id="searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <div class="search-container" id="searchContainer">
+                    <svg class="search-inner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="T&#236;m ki&#7871;m s&#7843;n ph&#7849;m..." id="searchInput">
+                    <button class="search-close" id="searchClose">&#215;</button>
+                </div>
+            </div>
+        </nav>
+        <div class="header-icons">
+            <div class="header-account" id="accountMenu">
+                <button class="account-trigger" type="button" aria-haspopup="true" aria-expanded="false">
+                    <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="account-label">@Html.Raw(accountLabel)</span>
+                    <span class="account-caret" aria-hidden="true"></span>
+                </button>
+                <div class="account-dropdown" role="menu">
+                    @if (isLogged)
+                    {
+                        <div class="account-link" style="cursor: default; font-weight: 600;">
+                            @Html.Raw("Xin ch&#224;o, " + accountLabel)
+                        </div>
+                        <a class="account-link" href="@accountLinkUrl" role="menuitem">
+                            T&#224;i kho&#7843;n c&#7911;a t&#244;i
+                        </a>
+                        <a class="account-link" href="@Url.Action("Logout", "Home")" role="menuitem">
+                            &#272;&#259;ng xu&#7845;t
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="account-link" href="@Url.Action("DangNhap", "Home")" role="menuitem">
+                            &#272;&#259;ng nh&#7853;p
+                        </a>
+                        <a class="account-link" href="@Url.Action("DangKy", "Home")" role="menuitem">
+                            &#272;&#259;ng k&#253;
+                        </a>
+                    }
+                </div>
+            </div>
+            @* Khi bấm vào giỏ hàng thì đi tới trang giỏ hàng/thanh toán thực tế *@
+            <a class="header-cart" href="@Url.Action("SanPhamTrungBay", "Home")">
+                <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1"></circle>
+                    <circle cx="17" cy="20" r="1"></circle>
+                    <path d="M3 4h2l1.68 9.39A2 2 0 0 0 8.65 15H18a2 2 0 0 0 2-1.64l1-5A2 2 0 0 0 19 6H6"></path>
+                </svg>
+                <span class="cart-count" id="cartCount">@Html.Action("CartCount", "Home")</span>
+                <span class="cart-label">@Html.Raw("Gi&#7887; h&#224;ng")</span>
+            </a>
+        </div>
+    </div>
+</header>
+

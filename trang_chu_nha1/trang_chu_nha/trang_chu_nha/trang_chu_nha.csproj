@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>12.0.0</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F257A21E-D4EC-4C95-804A-51D8057E0A0A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>trang_chu_nha</RootNamespace>
+    <AssemblyName>trang_chu_nha</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44303</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
+    <UseGlobalApplicationHostFile>
+    </UseGlobalApplicationHostFile>
+    <Use64BitIISExpress />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.1.1.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Stripe.net">
+      <HintPath>..\packages\Stripe.net.49.0.0\lib\net462\Stripe.net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.2\lib\netstandard2.0\System.Threading.Tasks.Extensions.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="**\*.cs" Exclude="bin\**;obj\**;packages\**;Properties\AssemblyInfo.cs.tmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <None Include="packages.config" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Views\**\*.cshtml" Exclude="bin\**;obj\**" />
+    <Content Include="Areas\**\*.cshtml" Exclude="bin\**;obj\**" />
+    <Content Include="Content\about_us.css" />
+    <Content Include="Content\admin.css" />
+    <Content Include="Content\anh_sp\ao1.png" />
+    <Content Include="Content\anh_sp\ao10.png" />
+    <Content Include="Content\anh_sp\ao2.jpg" />
+    <Content Include="Content\anh_sp\ao3.png" />
+    <Content Include="Content\anh_sp\ao4.png" />
+    <Content Include="Content\anh_sp\ao5.png" />
+    <Content Include="Content\anh_sp\ao6.png" />
+    <Content Include="Content\anh_sp\ao7.png" />
+    <Content Include="Content\anh_sp\ao8.png" />
+    <Content Include="Content\anh_sp\ao9.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap1.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap2.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap3.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap4.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap5.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap6.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap7.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap8.png" />
+    <Content Include="Content\anh_sp\bo_suu_tap9.png" />
+    <Content Include="Content\anh_sp\chan_vay.png" />
+    <Content Include="Content\anh_sp\pk1.jpg" />
+    <Content Include="Content\anh_sp\pk2.png" />
+    <Content Include="Content\anh_sp\pk3.png" />
+    <Content Include="Content\anh_sp\pk4.png" />
+    <Content Include="Content\anh_sp\pk5.png" />
+    <Content Include="Content\anh_sp\pk7.png" />
+    <Content Include="Content\anh_sp\pk8.png" />
+    <Content Include="Content\anh_sp\quan1.png" />
+    <Content Include="Content\anh_sp\quan2.png" />
+    <Content Include="Content\anh_sp\quan3.png" />
+    <Content Include="Content\anh_sp\quan4.png" />
+    <Content Include="Content\anh_sp\quan5.png" />
+    <Content Include="Content\anh_sp\quan6.png" />
+    <Content Include="Content\anh_sp\quan7.png" />
+    <Content Include="Content\anh_sp\quan8.png" />
+    <Content Include="Content\anh_sp\README.txt" />
+    <Content Include="Content\anh_sp\vay1.png" />
+    <Content Include="Content\anh_sp\vay2.png" />
+    <Content Include="Content\anh_sp\vay3.png" />
+    <Content Include="Content\anh_sp\vay4.png" />
+    <Content Include="Content\anh_sp\vay5.png" />
+    <Content Include="Content\anh_sp\vay6.png" />
+    <Content Include="Content\anh_sp\vay7.png" />
+    <Content Include="Content\anh_sp\vay8.png" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\bosuutap1.css" />
+    <Content Include="Content\chitietsanpham.css" />
+    <Content Include="Content\dangky.css" />
+    <Content Include="Content\dangnhap.css" />
+    <Content Include="Content\data\products.json" />
+    <Content Include="Content\feedback.css" />
+    <Content Include="Content\Images\comments\0cf410d6-1845-405d-82e7-c3b424b61244.png" />
+    <Content Include="Content\Images\comments\337de668-59b8-4154-88f2-cc737beffa8d.png" />
+    <Content Include="Content\Images\comments\430853a1-d816-4d44-87c9-bf202de2c796.png" />
+    <Content Include="Content\Images\comments\4f415748-52ac-44eb-b49e-319528ee995d.jpg" />
+    <Content Include="Content\Images\comments\59395f09-aa67-427d-a166-92b51225577c.jpg" />
+    <Content Include="Content\Images\comments\6e332d8b-3ab5-4bbf-984c-deae08c6cdcf.jpg" />
+    <Content Include="Content\Images\comments\8c072365-279d-4a52-b153-5515967a1eae.jpg" />
+    <Content Include="Content\Images\comments\907aef29-e12b-4125-93f2-fa9df2b55a1e.jpg" />
+    <Content Include="Content\Images\comments\a8ed1903-bfaf-47a3-a7ec-52d09cd8de08.jpg" />
+    <Content Include="Content\Images\comments\ae1ee414-3e7d-4bea-b983-bf303c6734bd.jpg" />
+    <Content Include="Content\Images\comments\af530491-1482-4cb5-a559-1f781ad2cc09.jpg" />
+    <Content Include="Content\Images\comments\f6d96f04-7244-47b1-99ab-a0c3e9722bec.jpg" />
+    <Content Include="Content\Images\qr_mbbank.png" />
+    <Content Include="Content\Images\qr_momo.png" />
+    <Content Include="Content\image\4ever.png" />
+    <Content Include="Content\image\about2.jpg" />
+    <Content Include="Content\image\aboutUs.mp4" />
+    <Content Include="Content\image\about_us.jpg" />
+    <Content Include="Content\image\about_us1.jpg" />
+    <Content Include="Content\image\bank1.jpg" />
+    <Content Include="Content\image\bar33.png" />
+    <Content Include="Content\image\barr2.png" />
+    <Content Include="Content\image\barr44.png" />
+    <Content Include="Content\image\barr6.png" />
+    <Content Include="Content\image\barr7.png" />
+    <Content Include="Content\image\barr8.png" />
+    <Content Include="Content\image\barr9.png" />
+    <Content Include="Content\image\bts.jpg" />
+    <Content Include="Content\image\bts2.jpg" />
+    <Content Include="Content\image\car1.png" />
+    <Content Include="Content\image\car2.png" />
+    <Content Include="Content\image\car3.png" />
+    <Content Include="Content\image\car4.png" />
+    <Content Include="Content\image\carr4.png" />
+    <Content Include="Content\image\carr5.png" />
+    <Content Include="Content\image\carr6.png" />
+    <Content Include="Content\image\carr7.png" />
+    <Content Include="Content\image\dangky.mp4" />
+    <Content Include="Content\image\dangnhap.jpg" />
+    <Content Include="Content\image\dangnhap.png" />
+    <Content Include="Content\image\dangnhap2.mp4" />
+    <Content Include="Content\image\jennie_new.mp4" />
+    <Content Include="Content\image\mb_bank.jpg" />
+    <Content Include="Content\image\momo.jpg" />
+    <Content Include="Content\image\momo1.jpg" />
+    <Content Include="Content\image\new1.png" />
+    <Content Include="Content\image\new22.jpg" />
+    <Content Include="Content\image\new22_b.jpg" />
+    <Content Include="Content\image\new3.jpg" />
+    <Content Include="Content\image\Qr.jpg" />
+    <Content Include="Content\image\user.jpg" />
+    <Content Include="Content\inventory.css" />
+    <Content Include="Content\new.css" />
+    <Content Include="Content\saleoff.css" />
+    <Content Include="Content\sanpham.css" />
+    <Content Include="Content\sanphamtrungbay.css" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\style.css" />
+    <Content Include="Content\uploads\avatars\avatar_1021_638996644809948749.jpg" />
+    <Content Include="Content\uploads\avatars\avatar_1_638986861112356021.jpg" />
+    <Content Include="Content\uploads\avatars\avatar_20_638996443446524458.png" />
+    <Content Include="Content\uploads\avatars\avatar_2_638953577833833155.jpg" />
+    <Content Include="Content\uploads\avatars\avatar_3_638956753707195801.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112520222101021_20251125202222054_215bd15949aa468999a4844110968f9c.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112520284201021_20251125202842188_1f5d0e6e9c1942fd8ce49f1fb22a94bb.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112520410601021_20251125204106812_dda7386621a54770878d630bb526a7e8.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112522441501022_20251125224416303_55d60648c58c43698f8f44f0fc1b0741.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112600254600003_20251126002546557_ec58b78ace4646f1bcc740cc6256743b.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112601414901022_20251126014149722_3cef3b7ef4a6448a8d3077d388c01e73.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112612152101022_20251126121521561_222674ac5fe749af86fe11bc8559573e.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112612185201022_20251126121853946_aa976d1c63fa4377aa3656ae66f3c0ea.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112612222001022_20251126122220884_f2ee6cc40f5c41cd894aab67e1cb4453.jpg" />
+    <Content Include="Content\uploads\payment_proofs\2025112616165001022_20251126161650386_426e6159771947839268dcb3fa099a07.jpg" />
+    <Content Include="Content\uploads\products\2941d3a454de46f19e68b768d4c54a7f.jpg" />
+    <Content Include="Content\uploads\products\34d45d80eaeb43aaa143566d11590e33.jpg" />
+    <Content Include="Content\uploads\products\4704da6148f74125b873bfb05330d7ab.jpg" />
+    <Content Include="Content\uploads\products\6f0067856fe8433ba2c2526811a0f48b.jpg" />
+    <Content Include="Content\uploads\products\9165513af8204d2e9d986186fced82f8.jpg" />
+    <Content Include="Content\uploads\products\a280d8aaa08f42c29478051036f3e751.png" />
+    <Content Include="Content\uploads\products\c25dac56685a4f8a98ee5012f5a5f016.png" />
+    <Content Include="Content\uploads\products\f162cada7fad4b93b854aa03bd901678.jpg" />
+    <Content Include="Content\user.css" />
+    <Content Include="Scripts\about_us.js" />
+    <Content Include="Scripts\admin-inventory.js" />
+    <Content Include="Scripts\admin.js" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bosuutap1.js" />
+    <Content Include="Scripts\chitietsanpham.js" />
+    <Content Include="Scripts\dangky.js" />
+    <Content Include="Scripts\dangnhap.js" />
+    <Content Include="Scripts\feedback.js" />
+    <Content Include="Scripts\inventory.js" />
+    <Content Include="Scripts\JavaScript.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\new.js" />
+    <Content Include="Scripts\saleoff.js" />
+    <Content Include="Scripts\sanpham.js" />
+    <Content Include="Scripts\sanphamtrungbay.js" />
+    <Content Include="Scripts\scripts.js" />
+    <Content Include="Scripts\user.js" />
+    <Content Include="App_Data\**\*.*" Exclude="bin\**;obj\**" />
+    <Content Include="favicon.ico" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="*.sql" />
+    <None Include="App_Data\**\*.sql" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">17.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53861</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44304/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

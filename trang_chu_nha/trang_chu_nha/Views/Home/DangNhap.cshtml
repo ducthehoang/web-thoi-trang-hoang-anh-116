@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Đăng Nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = string.Empty;
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/dangnhap.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<main class="registration-container">
+    <a href="@Url.Action("Index","Home")" class="back-button">← Quay lại</a>
+
+    <section class="image-section">
+        <div class="model-image">
+            <video class="login-hero" muted autoplay loop playsinline>
+                <source src="@Url.Content("~/Content/image/dangnhap2.mp4")" type="video/mp4" />
+            </video>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="form-container">
+            <h1 class="form-title">4EVER</h1>
+
+            @using (Html.BeginForm("DangNhap", "Home", FormMethod.Post, new { @class = "registration-form" }))
+            {
+                @Html.AntiForgeryToken()
+                <div class="form-group">
+                    <input type="text" name="userNameOrEmail" placeholder="Tên đăng nhập hoặc Email" required />
+                </div>
+                
+                <div class="form-group">
+                    <div class="password-input-wrapper">
+                        <input type="password" name="password" id="password" placeholder="Mật khẩu" required />
+                        <button type="button" class="password-toggle" onclick="togglePassword('password', this)">
+                            <svg id="eye-icon-password" class="eye-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg id="eye-slash-icon-password" class="eye-slash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group" style="text-align: right; margin-top: -10px; margin-bottom: 10px;">
+                    <a href="@Url.Action("ForgotPassword", "Home")" style="color: #666; text-decoration: none; font-size: 14px;">Quên mật khẩu?</a>
+                </div>
+                
+                if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+                {
+                    <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+                }
+                
+                <div class="form-notice">
+                    <p>This site is protected by reCAPTCHA and the Google <a href="#" class="link">Privacy Policy</a> and <a href="#" class="link">Terms of Service</a> apply.</p>
+                </div>
+                
+                <button type="submit" class="register-button">ĐĂNG NHẬP</button>
+                <button type="button" class="login-button" onclick="location.href='@Url.Action("DangKy","Home")'">ĐĂNG KÝ</button>
+            }
+        </div>
+    </section>
+</main>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/dangnhap.js")"></script>
+    <script>
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const eyeIcon = document.getElementById('eye-icon-' + inputId);
+            const eyeSlashIcon = document.getElementById('eye-slash-icon-' + inputId);
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                if (eyeIcon) eyeIcon.style.display = 'block';
+                if (eyeSlashIcon) eyeSlashIcon.style.display = 'none';
+            } else {
+                input.type = 'password';
+                if (eyeIcon) eyeIcon.style.display = 'none';
+                if (eyeSlashIcon) eyeSlashIcon.style.display = 'block';
+            }
+        }
+    </script>
+    <style>
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .password-input-wrapper input {
+            width: 100%;
+            padding-right: 45px;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            transition: color 0.2s;
+        }
+        .password-toggle:hover {
+            color: #000;
+        }
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+}

@@ -1,0 +1,41 @@
+
+@{
+    ViewBag.Title = "S&#7843;n Ph&#7849;m Tr&#432;ng B&#224;y";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = "SHOP";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/sanphamtrungbay.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<main class="main-content">
+    <section class="list-view">
+        <div class="list-container">
+            <div class="list-left" id="spList">
+                <!-- Items render at runtime -->
+            </div>
+            <aside class="list-summary">
+                <h3>Th&#244;ng tin &#273;&#417;n h&#224;ng</h3>
+                <div class="summary-row"><span>Gi&#225;:</span><span id="sumSubtotal">0&#8363;</span></div>
+                <div class="summary-row"><span>Ph&#237; giao h&#224;ng:</span><span id="sumShipping">0&#8363;</span></div>
+                <div class="summary-row"><span>Ph&#432;&#417;ng Th&#7913;c Thanh To&#225;n:</span>
+                    <select id="paymentMethod">
+                        <option value="cod">COD</option>
+                        <option value="bank">Chuy&#7875;n kho&#7843;n</option>
+                    </select>
+                </div>
+                <div class="summary-total"><span>T&#7893;ng:</span><span id="sumTotal">0&#8363;</span></div>
+                <button class="checkout-btn" id="checkoutBtn">MUA NGAY</button>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<!-- Scroll to Top Button -->
+<button class="scroll-to-top" id="scrollToTop">↑</button>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/sanphamtrungbay.js")"></script>
+}
+

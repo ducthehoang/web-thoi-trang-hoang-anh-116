@@ -1,0 +1,551 @@
+﻿.new-page {
+    font-family: inherit;
+    color: #222;
+    margin: 0;
+    padding: 0
+}
+/* New banner styles */
+.new-banner {
+    width: 100%;
+    margin: 0;
+    padding: 0
+}
+
+.new-banner-video {
+    width: 100%;
+    height: 60vh;
+    display: block;
+    object-fit: cover
+}
+
+/* Story */
+.new-story {
+    padding: 20px 16px 0 16px; /* Giảm padding và loại bỏ padding-bottom */
+    text-align: center
+}
+
+.ns-title {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 800
+}
+
+.ns-sub {
+    margin: 0 0 14px;
+    color: #555
+}
+
+.ns-ctas {
+    display: flex;
+    gap: 10px;
+    justify-content: center
+}
+
+.btn {
+    border: none;
+    border-radius: 0;
+    padding: 8px 8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    width: 145px
+}
+
+    .btn.primary {
+        background: #111;
+        color: #fff
+    }
+
+    .btn.secondary {
+        background: #f2f2f2;
+        color: #222;
+    }
+
+/* Lookbook */
+.new-lookbook {
+    padding: 0 16px 0 16px; /* Loại bỏ padding-top */
+}
+
+.lb-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    transition: opacity .3s ease; /* Chỉ transition opacity */
+}
+
+    .lb-grid.hide {
+        opacity: 0;
+        transform: none; /* Loại bỏ transform gây khoảng trắng */
+        pointer-events: none
+    }
+
+@media(max-width:900px) {
+    .lb-grid {
+        grid-template-columns: repeat(2,1fr)
+    }
+}
+
+@media(max-width:600px) {
+    .lb-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+.lb-item {
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scale(1);
+    z-index: 1;
+    background: none;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.lb-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,0,0,0.1), rgba(0,0,0,0.3));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.lb-item:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.lb-item:hover::before {
+    opacity: 1;
+}
+
+.lb-item:hover .lb-img {
+    transform: scale(1.1);
+}
+
+.lb-img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+    filter: none;
+    opacity: 1;
+    background-color: none;
+    background: none;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Đã xóa phần Featured view */
+
+/* Đã xóa phần lb-featured-img */
+
+/* Đã xóa phần lb-close-btn */
+
+/* Đã xóa phần lb-featured-content, lb-title, lb-desc */
+
+
+/* Đã xóa media query cho modal view */
+
+
+/* Remove extra white space */
+main {
+    min-height: auto;
+    padding-bottom: 0;
+    margin-bottom: 0; /* Loại bỏ margin-bottom */
+}
+
+/* Look Detail Section */
+.look-detail-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    padding: 40px 20px;
+    background: #f9f9f9;
+}
+
+.look-detail-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.look-back-btn {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 30px;
+}
+
+.look-back-btn:hover {
+    background: #555;
+    transform: translateX(-5px);
+}
+
+/* Smooth transitions for sections */
+.new-lookbook {
+    transition: all 0.3s ease;
+}
+
+.new-lookbook.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.look-detail-section.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Main Look Section */
+.look-main {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+.look-image {
+    flex: 1;
+    max-width: 50%;
+}
+
+.look-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 0; /* 4 góc vuông */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.look-image img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.look-info {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.look-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.look-description {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Behind the Design Section */
+.behind-design {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+.behind-content {
+    flex: 1;
+    padding-right: 20px;
+}
+
+.behind-image {
+    flex: 1;
+    max-width: 50%;
+}
+
+.behind-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0; /* 4 góc vuông */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.behind-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Styling Tips Section */
+.styling-tips {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+.styling-image {
+    flex: 1;
+    max-width: 50%;
+}
+
+.styling-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0; /* 4 góc vuông */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.styling-image img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.styling-content {
+    flex: 1;
+    padding-left: 20px;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.behind-text,
+.styling-text {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Related Products Section */
+.related-products {
+    margin-top: 40px;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.related-product {
+    background-color: #fff;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    width: 100%;
+}
+
+.related-product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+}
+
+.related-product:hover .related-img {
+    transform: scale(1.05);
+}
+
+.related-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.related-link:hover {
+    text-decoration: none;
+    color: inherit;
+}
+
+.related-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.related-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: #222;
+    margin-bottom: 8px;
+    padding: 14px 12px 0;
+}
+
+.related-price {
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    padding: 0 12px 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .look-detail-content {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    .look-main,
+    .behind-design,
+    .styling-tips {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .look-image,
+    .behind-image,
+    .styling-image {
+        max-width: 100%;
+    }
+    
+    .look-info,
+    .behind-content,
+    .styling-content {
+        padding: 0;
+    }
+    
+    .look-title {
+        font-size: 24px;
+    }
+    
+    .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-width: 400px;
+    }
+    
+    .related-product {
+        max-width: none;
+    }
+    
+    .related-img {
+        aspect-ratio: 1/1;
+    }
+    
+    .look-back-btn {
+        width: 45px;
+        height: 45px;
+        top: -15px;
+    }
+    
+    .look-back-btn::before {
+        font-size: 20px;
+    }
+}
+
+/* Khôi phục margin bình thường cho trang new chứa ảnh lớn */
+.new-story {
+    padding: 28px 16px; /* Khôi phục padding bình thường */
+    text-align: center;
+}
+
+.new-lookbook {
+    padding: 18px 16px 0 16px; /* Khôi phục padding bình thường */
+}
+
+/* Đảm bảo không có khoảng trắng ở cuối trang */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Look Detail Section */
+.look-detail-section {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.look-detail-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.look-detail-container {
+    position: relative;
+}
+
+/* Back Button - Round with X */
+.look-back-btn {
+    position: absolute;
+    top: -25px;
+    right: -2px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    background-color: #fff;
+    color: #333;
+    font-size: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.look-back-btn::before {
+    content: '×';
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.look-back-btn:hover {
+    background-color: #333;
+    color: #fff;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+

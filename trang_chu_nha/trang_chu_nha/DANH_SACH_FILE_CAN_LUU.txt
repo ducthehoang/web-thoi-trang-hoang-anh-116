@@ -1,0 +1,97 @@
+==========================================================
+DANH SÁCH CÁC FILE CẦN LƯU ĐỂ GỬI CHO BẠN
+==========================================================
+
+📁 CÁC FILE MỚI THÊM (SHIPPER):
+--------------------------------
+✅ Controllers/ShipperController.cs
+✅ Views/Shipper/Index.cshtml
+✅ Scripts/shipper.js
+✅ AddShipperAndOrderStatus.sql
+✅ CreateShipperAreasTable.sql
+
+📁 CÁC FILE ĐÃ CẬP NHẬT:
+------------------------
+✅ Controllers/AdminController.cs
+✅ Controllers/HomeController.cs
+✅ Views/Admin/Admin.cshtml
+✅ Scripts/admin.js
+✅ Areas/UserRepository/Data/UserRepository.cs
+✅ Views/Home/Checkout.cshtml
+✅ Content/admin.css
+
+📁 CÁC FILE SQL CẦN CHẠY:
+--------------------------
+1. AddIsActiveColumn.sql (đã chạy)
+2. AddShipperAndOrderStatus.sql (CẦN CHẠY)
+3. CreateShipperAreasTable.sql (nếu bảng ShipperAreas chưa có)
+
+📁 CÁC FILE KHÁC QUAN TRỌNG:
+----------------------------
+✅ Web.config
+✅ trang_chu_nha.csproj
+✅ packages.config
+✅ App_Start/RouteConfig.cs
+✅ Global.asax.cs
+
+==========================================================
+HƯỚNG DẪN BACKUP VÀ GỬI FILE:
+==========================================================
+
+CÁCH 1: COPY TOÀN BỘ FOLDER (KHUYẾN NGHỊ)
+------------------------------------------
+1. Đóng Visual Studio
+2. Copy toàn bộ folder: E:\new_thoitrang\trang_chu_nha
+3. Nén thành file ZIP
+4. Gửi cho bạn
+
+CÁCH 2: CHỈ COPY CÁC FILE QUAN TRỌNG
+--------------------------------------
+1. Tạo folder mới: "trang_chu_nha_backup"
+2. Copy các folder và file sau:
+   - Controllers/ (tất cả file .cs)
+   - Views/ (tất cả folder và file .cshtml)
+   - Scripts/ (tất cả file .js)
+   - Content/ (tất cả file .css và ảnh)
+   - Areas/ (toàn bộ folder UserRepository)
+   - App_Start/ (tất cả file .cs)
+   - Utils/ (tất cả file .cs)
+   - Models/ (nếu có)
+   - *.sql (tất cả file SQL)
+   - Web.config
+   - Global.asax
+   - Global.asax.cs
+   - trang_chu_nha.csproj
+   - packages.config
+   - trang_chu_nha.sln
+3. Nén folder "trang_chu_nha_backup" thành ZIP
+4. Gửi cho bạn
+
+CÁCH 3: SỬ DỤNG GIT (NẾU CÓ)
+-----------------------------
+1. git add .
+2. git commit -m "Add shipper feature and order status management"
+3. git push (nếu có remote repository)
+4. Hoặc tạo file .zip từ .git folder
+
+==========================================================
+LƯU Ý QUAN TRỌNG:
+==========================================================
+⚠️  Đảm bảo folder Views/Shipper/ đã được copy
+⚠️  Đảm bảo file ShipperController.cs đã được copy
+⚠️  Đảm bảo file shipper.js đã được copy
+⚠️  Đảm bảo các file SQL đã được copy
+⚠️  Bạn nhận file cần chạy các script SQL trước khi chạy ứng dụng
+
+==========================================================
+KIỂM TRA SAU KHI COPY:
+==========================================================
+Sau khi copy, kiểm tra các file sau có tồn tại không:
+✓ trang_chu_nha/Controllers/ShipperController.cs
+✓ trang_chu_nha/Views/Shipper/Index.cshtml
+✓ trang_chu_nha/Scripts/shipper.js
+✓ trang_chu_nha/AddShipperAndOrderStatus.sql
+✓ trang_chu_nha/CreateShipperAreasTable.sql
+
+==========================================================
+

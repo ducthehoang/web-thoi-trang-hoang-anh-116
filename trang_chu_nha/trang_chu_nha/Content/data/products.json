@@ -1,0 +1,48 @@
+{
+  "products": [
+    { "id": 1, "name": "NEW ARRIVAL 4EVER 1", "slug": "cj1-fnos-parachute-ca", "price": 790000, "category": "áo", "image": "/Content/anh_sp/bo_suu_tap1.png", "featuredOnIndex": true },
+    { "id": 2, "name": "NEW ARRIVAL 4EVER 2", "slug": "cs1-fnos-camo-short", "price": 890000, "category": "quần", "image": "/Content/anh_sp/bo_suu_tap2.png", "featuredOnIndex": true },
+    { "id": 3, "name": "NEW ARRIVAL 4EVER 3", "slug": "cj2-cargo-short", "price": 1200000, "category": "áo", "image": "/Content/anh_sp/bo_suu_tap3.png", "featuredOnIndex": true },
+    { "id": 4, "name": "NEW ARRIVAL 4EVER 4", "slug": "cj3-wide-jeans", "price": 950000, "category": "váy", "image": "/Content/anh_sp/bo_suu_tap4.png", "featuredOnIndex": true },
+    { "id": 5, "name": "NEW ARRIVAL 4EVER 5", "slug": "cj4-light-jeans", "price": 850000, "category": "áo", "image": "/Content/anh_sp/ao10.png", "featuredOnIndex": true },
+    { "id": 6, "name": "NEW ARRIVAL 4EVER 6", "slug": "cj5-denim-jacket", "price": 1100000, "category": "áo", "image": "/Content/anh_sp/bo_suu_tap5.png", "featuredOnIndex": true },
+    { "id": 7, "name": "NEW ARRIVAL 4EVER 7", "slug": "cj6-black-jeans", "price": 900000, "category": "phụ kiện", "image": "/Content/anh_sp/bo_suu_tap6.png", "featuredOnIndex": true },
+    { "id": 8, "name": "NEW ARRIVAL 4EVER 8", "slug": "cj7-cargo-skirt", "price": 750000, "category": "váy", "image": "/Content/anh_sp/bo_suu_tap7.png", "featuredOnIndex": true },
+    { "id": 9, "name": "NEW ARRIVAL 4EVER 9", "slug": "cj8-cargo-shorts", "price": 650000, "category": "quần", "image": "/Content/anh_sp/bo_suu_tap8.png", "featuredOnIndex": true },
+    { "id": 10, "name": "NEW ARRIVAL 4EVER 10", "slug": "cj9-brown-shirt", "price": 800000, "category": "áo", "image": "/Content/anh_sp/bo_suu_tap9.png", "featuredOnIndex": true },
+
+    { "id": 11, "name": "4EVER - SƠ MI ", "slug": "cs2-classic-tee", "price": 350000, "category": "áo", "image": "/Content/anh_sp/ao1.png" },
+    { "id": 12, "name": "4EVER - Shirt ", "slug": "cj10-hoodie-black", "price": 1200000, "category": "áo", "image": "/Content/anh_sp/ao2.jpg" },
+    { "id": 13, "name": "4EVER - QUẦN NÂU", "slug": "cs3-crop-top-white", "price": 450000, "category": "quần", "image": "/Content/anh_sp/quan1.png" },
+    { "id": 14, "name": "4EVER - KÍNH STAR", "slug": "cj11-tank-top", "price": 280000, "category": "phụ kiện", "image": "/Content/anh_sp/pk2.png" },
+    { "id": 15, "name": "4EVER - TÚI BAGUETTE", "slug": "cs4-biker-jacket", "price": 1800000, "category": "phụ kiện", "image": "/Content/anh_sp/pk3.png" },
+    { "id": 16, "name": "4EVER - JEAN SHORT", "slug": "cj12-mini-skirt", "price": 680000, "category": "quần", "image": "/Content/anh_sp/quan2.png" },
+    { "id": 17, "name": "4EVER - SHIRT CARO ", "slug": "cs5-a-line-dress", "price": 650000, "category": "áo", "image": "/Content/anh_sp/ao3.png" },
+    { "id": 18, "name": "4EVER - ĐẦM HỒNG Á PÀ", "slug": "cj13-maxi-dress", "price": 1150000, "category": "váy", "image": "/Content/anh_sp/vay1.png" },
+    { "id": 19, "name": "4EVER - BÁNH BÈO QUÁ I", "slug": "cs6-midi-skirt", "price": 720000, "category": "phụ kiện", "image": "/Content/anh_sp/pk7.png" },
+    { "id": 20, "name": "4EVER - ÁO CARO ", "slug": "cj14-wrap-dress", "price": 480000, "category": "áo", "image": "/Content/anh_sp/ao4.png" },
+
+    { "id": 21, "name": "4EVER - ÁO CARO 3", "slug": "cs7-skinny-jeans", "price": 480000, "category": "áo", "image": "/Content/anh_sp/ao5.png" },
+    { "id": 22, "name": "4EVER - JEANS SHORT", "slug": "cj15-straight-jeans", "price": 920000, "category": "quần", "image": "/Content/anh_sp/quan3.png" },
+    { "id": 23, "name": "4EVER - QUẦN NÂU NGẮN", "slug": "cs8-high-waist-jeans", "price": 920000, "category": "quần", "image": "/Content/anh_sp/quan4.png" },
+    { "id": 24, "name": "4EVER - CHÂN VÁY CON GÁI", "slug": "cj16-boyfriend-jeans", "price": 890000, "category": "váy", "image": "/Content/anh_sp/vay2.png" },
+    { "id": 25, "name": "4EVER - QUẦN JEANS", "slug": "cs9-flare-jeans", "price": 1100000, "category": "quần", "image": "/Content/anh_sp/quan5.png" },
+    { "id": 26, "name": "4EVER - JEANS FLOWER", "slug": "cj17-culottes", "price": 750000, "category": "quần", "image": "/Content/anh_sp/quan6.png" },
+    { "id": 27, "name": "4EVER - LEN PINK", "slug": "cs10-palazzo-pants", "price": 820000, "category": "áo", "image": "/Content/anh_sp/ao6.png" },
+    { "id": 28, "name": "4EVER - 4EVER X HELLO KITTY", "slug": "cj18-wide-leg-pants", "price": 1080000, "category": "phụ kiện", "image": "/Content/anh_sp/pk5.png" },
+    { "id": 29, "name": "4EVER - 4EVER X The Powerpuff Girls", "slug": "cs11-track-pants", "price": 650000, "category": "áo", "image": "/Content/anh_sp/ao7.png" },
+    { "id": 30, "name": "4EVER - JOGGERS", "slug": "cj19-joggers", "price": 580000, "category": "quần", "image": "/Content/anh_sp/quan7.png" },
+
+    { "id": 31, "name": "4EVER - BÚP BÊ MANG GIÀY", "slug": "cs12-blazer-black", "price": 1400000, "category": "phụ kiện", "image": "/Content/anh_sp/pk4.png" },
+    { "id": 32, "name": "4EVER - VÁY BLACK", "slug": "cj20-leather-jacket", "price": 2200000, "category": "váy", "image": "/Content/anh_sp/vay3.png" },
+    { "id": 33, "name": "4EVER - DRESS BLACK VIP", "slug": "cs13-denim-shirt", "price": 2250000, "category": "váy", "image": "/Content/anh_sp/vay4.png" },
+    { "id": 34, "name": "4EVER - QUẦN JEANS 5", "slug": "cj21-flannel-shirt", "price": 950000, "category": "quần", "image": "/Content/anh_sp/quan8.png" },
+    { "id": 35, "name": "4EVER - CHÂN VÁY BE", "slug": "cs14-oversized-sweater", "price": 950000, "category": "váy", "image": "/Content/anh_sp/vay5.png" },
+    { "id": 36, "name": "4EVER - CARDIGAN SHIRT", "slug": "cj22-cardigan", "price": 650000, "category": "áo", "image": "/Content/anh_sp/ao8.png" },
+    { "id": 37, "name": "4EVER - CHÂN VÁY PINK", "slug": "cs15-vest-top", "price": 320000, "category": "váy", "image": "/Content/anh_sp/vay6.png" },
+    { "id": 38, "name": "4EVER - HƠI THỞ PHỐ", "slug": "cj23-turtleneck", "price": 580000, "category": "áo", "image": "/Content/anh_sp/ao9.png" },
+    { "id": 39, "name": "4EVER - DRESS HIGHSCHOOL", "slug": "cs16-crop-hoodie", "price": 750000, "category": "váy", "image": "/Content/anh_sp/vay7.png" },
+    { "id": 40, "name": "4EVER - BAGG 4EVER", "slug": "cj24-sweatshirt", "price": 1220000, "category": "phụ kiện", "image": "/Content/anh_sp/pk8.png" }
+  ]
+}
+

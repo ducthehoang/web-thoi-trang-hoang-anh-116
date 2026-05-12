@@ -1,0 +1,1193 @@
+﻿
+@{
+    ViewBag.Title = "Admin Dashboard - 4EVER";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = string.Empty;
+    bool canManageOrders = ViewBag.CanManageOrders is bool ? (bool)ViewBag.CanManageOrders : true;
+    bool canManageInventory = ViewBag.CanManageInventory is bool ? (bool)ViewBag.CanManageInventory : true;
+    bool canManageSaleOff = ViewBag.CanManageSaleOff is bool ? (bool)ViewBag.CanManageSaleOff : false;
+    bool canViewRevenue = ViewBag.CanViewRevenue is bool ? (bool)ViewBag.CanViewRevenue : true;
+    bool isSuperAdmin = ViewBag.IsSuperAdmin is bool ? (bool)ViewBag.IsSuperAdmin : true;
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/admin.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<main class="main-content"
+      data-can-orders="@(canManageOrders.ToString().ToLower())"
+      data-can-inventory="@(canManageInventory.ToString().ToLower())"
+      data-can-sale="@(canManageSaleOff.ToString().ToLower())"
+      data-can-revenue="@(canViewRevenue.ToString().ToLower())"
+      data-is-super="@(isSuperAdmin.ToString().ToLower())">
+    <div class="admin-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h2 class="admin-name">@((Session["AdminFullName"] ?? "Administrator").ToString())</h2>
+                <p class="admin-role">Administrator</p>
+            </div>
+
+            <nav class="admin-nav">
+                <button class="admin-nav-item active" data-target="#dashboard">Bảng điều khiển</button>
+                @if (isSuperAdmin)
+                {
+                <button class="admin-nav-item" data-target="#users">Quản lý người dùng</button>
+                }
+                @if (canManageOrders)
+                {
+                <button class="admin-nav-item" data-target="#cart-items">Giỏ hàng người dùng</button>
+                <button class="admin-nav-item" data-target="#orders">Duyệt đơn hàng</button>
+                <button class="admin-nav-item" data-target="#packing">Lên đơn</button>
+                <button class="admin-nav-item" data-target="#shipper-assignment">Giao cho shipper</button>
+                }
+                @if (canViewRevenue)
+                {
+                <button class="admin-nav-item" data-target="#revenue">Doanh thu</button>
+                }
+                @if (canManageInventory)
+                {
+                <button class="admin-nav-item" data-target="#inventory">Quản lý kho</button>
+                }
+                @if (canManageSaleOff)
+                {
+                    <button class="admin-nav-item" data-target="#sale-programs">Giảm Giá</button>
+                    <button class="admin-nav-item" data-target="#discount-codes">Mã giảm giá</button>
+                }
+                @if (isSuperAdmin)
+                {
+                    <button class="admin-nav-item" data-target="#staff">Nhân viên</button>
+                }
+                @if (canManageOrders)
+                {
+                <button class="admin-nav-item" data-target="#feedbacks">Góp ý</button>
+                }
+                <button class="admin-nav-item" data-target="#settings">Cài đặt</button>
+            </nav>
+        </aside>
+
+        <!-- Admin Content -->
+        <section class="admin-content">
+            <!-- Dashboard Panel -->
+            <div id="dashboard" class="admin-panel active">
+                <h3>Bảng điều khiển</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon users">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalUsers">0</h4>
+                            <p>Tổng người dùng</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orders">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"></path>
+                                <rect x="9" y="3" width="6" height="8"></rect>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalOrders">0</h4>
+                            <p>Tổng đơn hàng</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12,6 12,12 16,14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="pendingOrders">0</h4>
+                            <p>Đơn chờ duyệt</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon products">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalProducts">0</h4>
+                            <p>Tổng sản phẩm</p>
+                        </div>
+                    </div>
+                    <div class="stat-card revenue-card" id="revenueCard" style="cursor:pointer;">
+                        <div class="stat-icon revenue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1v22"></path>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalRevenue">0</h4>
+                            <p>Doanh thu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (isSuperAdmin)
+            {
+            <!-- Users Management Panel -->
+            <div id="users" class="admin-panel">
+                <h3>Quản lý người dùng</h3>
+                <div class="panel-content">
+                    <div class="table-container">
+                        <table class="admin-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tên đăng nhập</th>
+                                    <th>Email</th>
+                                    <th>Họ tên</th>
+                                    <th>Ngày đăng ký</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            }
+
+            @if (canManageOrders)
+            {
+            <!-- Cart Items Panel -->
+            <div id="cart-items" class="admin-panel">
+                <h3>Giỏ hàng người dùng</h3>
+                <div class="panel-content">
+                    <div class="table-container">
+                        <table class="admin-table" id="cartItemsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Người dùng</th>
+                                    <th>Sản phẩm</th>
+                                    <th>Số lượng</th>
+                                    <th>Size</th>
+                                    <th>Giá</th>
+                                    <th>Ngày thêm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="7" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Management Panel -->
+            <div id="orders" class="admin-panel">
+                <h3>Duyệt đơn hàng</h3>
+                <div class="panel-content">
+                    <div class="table-container">
+                        <table class="admin-table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>SĐT</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Tổng tiền</th>
+                                    <th>PT thanh toán</th>
+                                    <th>TT thanh toán</th>
+                                    <th>Trạng thái</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="10" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Packing Orders Panel -->
+            <div id="packing" class="admin-panel">
+                <h3>Lên đơn hàng</h3>
+                <div class="panel-content">
+                    <div class="table-container">
+                        <table class="admin-table" id="packingOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>SĐT</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Tổng tiền</th>
+                                    <th>PT thanh toán</th>
+                                    <th>Ngày duyệt</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipper Assignment Panel -->
+            <div id="shipper-assignment" class="admin-panel">
+                <h3>Giao đơn hàng cho shipper</h3>
+                <div class="panel-content">
+                    <div class="table-container">
+                        <table class="admin-table" id="assignmentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Mã đơn</th>
+                                    <th>Khách hàng</th>
+                                    <th>SĐT</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Tổng tiền</th>
+                                    <th>PT thanh toán</th>
+                                    <th>Ngày lên đơn</th>
+                                    <th>Chọn shipper</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="9" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            }
+
+
+            @if (canViewRevenue)
+            {
+            <div id="revenue" class="admin-panel">
+                <h3>Doanh thu</h3>
+                <div class="panel-content">
+                    <!-- Revenue Filters -->
+                    <div class="revenue-summary-grid" style="margin-bottom:24px;">
+                        <div class="revenue-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                            <div class="revenue-card-header">
+                                <div class="revenue-icon" style="color: white;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                </div>
+                                <h4 style="color: white;">Xem theo ngày</h4>
+                            </div>
+                            <div class="revenue-card-body">
+                                <input type="date" id="revDatePicker" style="width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,0.3);border-radius:6px;background:rgba(255,255,255,0.9);color:#333;margin-bottom:10px;font-size:14px;" />
+                                <div class="revenue-meta" style="color: rgba(255,255,255,0.9);">
+                                    Doanh thu ngày chọn: <strong id="revByDate" style="color: white;">0₫</strong> · <span id="revByDateOrders">0</span> đơn
+                                </div>
+                            </div>
+                        </div>
+                        <div class="revenue-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                            <div class="revenue-card-header">
+                                <div class="revenue-icon" style="color: white;">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <h4 style="color: white;">Xem theo tháng</h4>
+                            </div>
+                            <div class="revenue-card-body">
+                                <input type="month" id="revMonthPicker" style="width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,0.3);border-radius:6px;background:rgba(255,255,255,0.9);color:#333;margin-bottom:10px;font-size:14px;" />
+                                <div class="revenue-meta" style="color: rgba(255,255,255,0.9);">
+                                    Doanh thu tháng: <strong id="revMonthPicked" style="color: white;">0₫</strong> · <span id="revMonthPickedOrders">0</span> đơn · TB/ngày: <strong id="revMonthAvg" style="color: white;">0₫</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Summary Cards -->
+                    <div class="revenue-summary-grid">
+                        <div class="revenue-card revenue-card-today">
+                            <div class="revenue-card-header">
+                                <div class="revenue-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                </div>
+                                <h4>Doanh thu hôm nay</h4>
+                            </div>
+                            <div class="revenue-card-body">
+                                <div class="revenue-amount" id="revTodayAmount">0₫</div>
+                                <div class="revenue-meta">
+                                    <span id="revTodayOrders">0</span> đơn hàng
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="revenue-card revenue-card-month">
+                            <div class="revenue-card-header">
+                                <div class="revenue-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </div>
+                                <h4>Doanh thu tháng này</h4>
+                            </div>
+                            <div class="revenue-card-body">
+                                <div class="revenue-amount" id="revMonthAmount">0₫</div>
+                                <div class="revenue-meta">
+                                    <span id="revMonthOrders">0</span> đơn hàng
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="revenue-card revenue-card-total">
+                            <div class="revenue-card-header">
+                                <div class="revenue-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 1v22"></path>
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                    </svg>
+                                </div>
+                                <h4>Tổng doanh thu</h4>
+                            </div>
+                            <div class="revenue-card-body">
+                                <div class="revenue-amount" id="revTotalAmount">0₫</div>
+                                <div class="revenue-meta">
+                                    <span id="revTotalOrders">0</span> đơn hàng đã duyệt
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="revenue-card revenue-card-average">
+                            <div class="revenue-card-header">
+                                <div class="revenue-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="16"></line>
+                                    </svg>
+                                </div>
+                                <h4>Giá trị trung bình/đơn</h4>
+                            </div>
+                            <div class="revenue-card-body">
+                                <div class="revenue-amount" id="revAverageAmount">0₫</div>
+                                <div class="revenue-meta">
+                                    Tính từ các đơn đã duyệt
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Approved Orders Table -->
+                    <div class="revenue-details-section">
+                        <h4>Chi tiết đơn hàng đã duyệt</h4>
+                        <div class="table-container">
+                            <table class="admin-table" id="revenueOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Mã đơn</th>
+                                        <th>Khách hàng</th>
+                                        <th>Ngày đặt</th>
+                                        <th>Số lượng sản phẩm</th>
+                                        <th>Giá trị đơn</th>
+                                        <th>PT thanh toán</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="7" class="loading">Đang tải dữ liệu...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+
+            @if (canManageInventory)
+            {
+            <!-- Inventory Management Panel -->
+            <div id="inventory" class="admin-panel">
+                <h3>Quản lý kho</h3>
+                <div class="panel-content">
+                    <div class="inventory-filters">
+                        <div class="inventory-filter-label">Lọc theo danh mục:</div>
+                        <div class="inventory-filter-group">
+                            <button type="button" class="inventory-filter-btn active" data-filter="all">Tất cả</button>
+                            <button type="button" class="inventory-filter-btn" data-filter="ao">Áo</button>
+                            <button type="button" class="inventory-filter-btn" data-filter="quan">Quần</button>
+                            <button type="button" class="inventory-filter-btn" data-filter="vay">Váy</button>
+                            <button type="button" class="inventory-filter-btn" data-filter="phukien">Phụ kiện</button>
+                        </div>
+                    </div>
+
+                    <div class="inventory-manager-grid">
+                        <div class="inventory-card product-create-card">
+                            <h4>Thêm sản phẩm mới</h4>
+                            <form id="productCreateForm" enctype="multipart/form-data">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="productCreateName">Tên sản phẩm</label>
+                                        <input type="text" id="productCreateName" name="name" placeholder="Nhập tên sản phẩm" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="productCreatePrice">Giá (VND)</label>
+                                        <input type="number" id="productCreatePrice" name="price" min="0" step="1000" placeholder="Ví dụ: 890000" required />
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="productCreateCategory">Danh mục</label>
+                                        <select id="productCreateCategory" name="category" required>
+                                            <option value="">-- Chọn danh mục --</option>
+                                            <option value="áo">Áo</option>
+                                            <option value="quần">Quần</option>
+                                            <option value="váy">Váy</option>
+                                            <option value="phụ kiện">Phụ kiện</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" id="productCreateStockGroup">
+                                        <label for="productCreateStock">Tồn kho ban đầu</label>
+                                        <input type="number" id="productCreateStock" name="stock" min="0" step="1" value="0" />
+                                        <span class="stock-display" id="stockDisplay">Tổng: 0 cái</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group size-stock-group" id="sizeStockGroup" style="display:none;">
+                                    <label>Tồn kho theo size</label>
+                                    <div class="size-stock-grid">
+                                        <div class="size-stock-item">
+                                            <label for="stock_S">Size S</label>
+                                            <input type="number" id="stock_S" name="stock_S" min="0" step="1" value="0" />
+                                            <span class="size-stock-display" id="display_S">0 cái</span>
+                                        </div>
+                                        <div class="size-stock-item">
+                                            <label for="stock_M">Size M</label>
+                                            <input type="number" id="stock_M" name="stock_M" min="0" step="1" value="0" />
+                                            <span class="size-stock-display" id="display_M">0 cái</span>
+                                        </div>
+                                        <div class="size-stock-item">
+                                            <label for="stock_L">Size L</label>
+                                            <input type="number" id="stock_L" name="stock_L" min="0" step="1" value="0" />
+                                            <span class="size-stock-display" id="display_L">0 cái</span>
+                                        </div>
+                                        <div class="size-stock-item">
+                                            <label for="stock_XL">Size XL</label>
+                                            <input type="number" id="stock_XL" name="stock_XL" min="0" step="1" value="0" />
+                                            <span class="size-stock-display" id="display_XL">0 cái</span>
+                                        </div>
+                                    </div>
+                                    <div class="size-stock-total">
+                                        <strong>Tổng số lượng: <span id="sizeStockTotal">0</span> cái</strong>
+                                    </div>
+                                    <span class="size-stock-note">Để 0 nếu size không áp dụng. Có thể điều chỉnh tồn kho sau trong phần quản lý kho.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productCreateDescription">Mô tả</label>
+                                    <textarea id="productCreateDescription" name="description" rows="3" placeholder="Mô tả ngắn về sản phẩm..."></textarea>
+                                </div>
+
+                                <div class="form-group file-input-group">
+                                    <label for="productCreateImage">Ảnh sản phẩm</label>
+                                    <div class="file-input-wrapper">
+                                        <input type="file" id="productCreateImage" name="image" accept="image/*" />
+                                        <span class="file-input-label">Chọn ảnh</span>
+                                    </div>
+                                    <div class="product-image-preview">
+                                        <img id="productImagePreview" src="" alt="Preview" hidden />
+                                        <span id="productImagePlaceholder">Chưa chọn ảnh</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Thêm sản phẩm</button>
+                                    <button type="reset" class="btn btn-secondary" id="productCreateReset">Làm mới</button>
+                                </div>
+                                <div class="form-message" id="productCreateMessage"></div>
+                            </form>
+                        </div>
+
+                        <div class="inventory-card inventory-guidelines">
+                            <h4>Hướng dẫn nhanh</h4>
+                            <ul>
+                                <li>Sau khi thêm sản phẩm, bạn có thể dùng nút <strong>Chi tiết tồn kho</strong> để phân bổ tồn kho theo size.</li>
+                                <li>Sản phẩm gỡ khỏi cửa hàng sẽ được ẩn khỏi trang shop và không còn hiển thị với người dùng.</li>
+                                <li>Ảnh tải lên sẽ được lưu tại thư mục <code>/Content/uploads/products</code> trên máy chủ.</li>
+                                <li>Hãy đảm bảo điền đúng danh mục để bộ lọc kho và trang shop hoạt động chính xác.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table" id="inventoryTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Giá</th>
+                                    <th>Danh mục</th>
+                                    <th>Số lượng hiện tại</th>
+                                    <th>Quản lý</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            }
+
+            @if (canManageSaleOff)
+            {
+                <!-- Sale Programs Panel -->
+                <div id="sale-programs" class="admin-panel">
+                    <h3>Sale Off</h3>
+                    <div class="panel-content">
+                        <div class="inventory-manager-grid">
+                            <div class="inventory-card product-create-card">
+                                <h4>Áp dụng ưu đãi</h4>
+                                <form id="saleProgramForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="saleProductId">Mã sản phẩm</label>
+                                            <input type="number" id="saleProductId" name="productId" placeholder="Nhập ID sản phẩm" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="saleDiscountPercent">Giảm (%)</label>
+                                            <input type="number" id="saleDiscountPercent" name="discountPercent" min="1" max="90" placeholder="Ví dụ: 30" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="saleStartDate">Bắt đầu</label>
+                                            <input type="date" id="saleStartDate" name="startDate" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="saleEndDate">Kết thúc</label>
+                                            <input type="date" id="saleEndDate" name="endDate" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="saleDescription">Mô tả ưu đãi</label>
+                                        <textarea id="saleDescription" name="description" rows="3" placeholder="Mô tả ngắn để hiển thị trên trang Sale Off"></textarea>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary">Áp dụng</button>
+                                        <button type="reset" class="btn btn-secondary" id="saleProgramReset">Làm mới</button>
+                                    </div>
+                                    <div class="form-message" id="saleProgramMessage"></div>
+                                </form>
+                            </div>
+
+                            <div class="inventory-card inventory-guidelines">
+                                <h4>Quick tips</h4>
+                                <ul>
+                                    <li>Ưu đãi sẽ áp dụng lên trang Sale Off ngay sau khi kích hoạt.</li>
+                                    <li>Phần trăm giảm nên nằm trong khoảng 10% - 70% để đảm bảo biên lợi nhuận.</li>
+                                    <li>Có thể đặt lịch sẵn bằng cách chọn ngày bắt đầu/kết thúc.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sale-admin-actions">
+                            <button type="button" class="btn btn-secondary" id="saleProgramRefresh">Làm mới danh sách</button>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" id="saleProgramShowAll" />
+                                Hiển thị cả chương trình đã tắt
+                            </label>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="admin-table" id="saleProgramsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th>Danh mục</th>
+                                        <th>Giá gốc</th>
+                                        <th>Giảm (%)</th>
+                                        <th>Giá sau giảm</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thời gian</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="8" class="loading">Đang tải chương trình sale...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (canManageSaleOff)
+            {
+                <!-- Discount Codes Management Panel -->
+                <div id="discount-codes" class="admin-panel">
+                    <h3>Quản lý mã giảm giá</h3>
+                    <div class="panel-content">
+                        <div class="inventory-manager-grid">
+                            <div class="inventory-card product-create-card">
+                                <h4>Thêm mã giảm giá mới</h4>
+                                <form id="discountCodeForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="discountCode">Mã giảm giá *</label>
+                                            <input type="text" id="discountCode" name="code" placeholder="Ví dụ: SALE2024" required style="text-transform: uppercase;" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="discountType">Loại giảm giá *</label>
+                                            <select id="discountType" name="discountType" required>
+                                                <option value="">-- Chọn loại --</option>
+                                                <option value="Percentage">Phần trăm (%)</option>
+                                                <option value="Fixed">Số tiền cố định (VND)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="discountValue">Giá trị giảm *</label>
+                                            <input type="number" id="discountValue" name="discountValue" min="0" step="0.01" placeholder="Ví dụ: 10 (10%) hoặc 50000" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minOrderAmount">Đơn hàng tối thiểu (VND)</label>
+                                            <input type="number" id="minOrderAmount" name="minOrderAmount" min="0" step="1000" placeholder="Không bắt buộc" />
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="maxDiscountAmount">Giảm tối đa (VND)</label>
+                                            <input type="number" id="maxDiscountAmount" name="maxDiscountAmount" min="0" step="1000" placeholder="Chỉ áp dụng cho %" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="usageLimit">Giới hạn sử dụng</label>
+                                            <input type="number" id="usageLimit" name="usageLimit" min="1" placeholder="Không giới hạn nếu để trống" />
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="discountStartDate">Ngày bắt đầu</label>
+                                            <input type="datetime-local" id="discountStartDate" name="startDate" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="discountEndDate">Ngày kết thúc</label>
+                                            <input type="datetime-local" id="discountEndDate" name="endDate" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="discountDescription">Mô tả</label>
+                                        <textarea id="discountDescription" name="description" rows="2" placeholder="Mô tả ngắn về mã giảm giá..."></textarea>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary">Thêm mã giảm giá</button>
+                                        <button type="reset" class="btn btn-secondary" id="discountCodeReset">Làm mới</button>
+                                    </div>
+                                    <div class="form-message" id="discountCodeMessage"></div>
+                                </form>
+                            </div>
+
+                            <div class="inventory-card inventory-guidelines">
+                                <h4>Hướng dẫn</h4>
+                                <ul>
+                                    <li><strong>Phần trăm:</strong> Giảm theo % giá trị đơn hàng (ví dụ: 10% = giảm 10% tổng tiền)</li>
+                                    <li><strong>Số tiền cố định:</strong> Giảm một số tiền cố định (ví dụ: 50,000 VND)</li>
+                                    <li><strong>Giảm tối đa:</strong> Chỉ áp dụng cho loại phần trăm, giới hạn số tiền giảm tối đa</li>
+                                    <li><strong>Đơn hàng tối thiểu:</strong> Mã chỉ áp dụng khi đơn hàng đạt giá trị này</li>
+                                    <li>Mã giảm giá sẽ tự động vô hiệu hóa khi hết hạn hoặc đạt giới hạn sử dụng</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="table-container" style="margin-top: 24px;">
+                            <table class="admin-table" id="discountCodesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th>Loại</th>
+                                        <th>Giá trị</th>
+                                        <th>Đơn tối thiểu</th>
+                                        <th>Giảm tối đa</th>
+                                        <th>Đã dùng</th>
+                                        <th>Giới hạn</th>
+                                        <th>Thời gian</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="10" class="loading">Đang tải mã giảm giá...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (isSuperAdmin)
+            {
+                <!-- Staff Panel -->
+                <div id="staff" class="admin-panel">
+                    <h3>Tài khoản nhân viên</h3>
+                    <div class="panel-content">
+                        <div class="inventory-manager-grid">
+                            <div class="inventory-card product-create-card">
+                                <h4>Tạo tài khoản nhân viên</h4>
+                                <form id="staffCreateForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="staffUserName">Tên đăng nhập</label>
+                                            <input type="text" id="staffUserName" name="userName" required />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="staffEmail">Email</label>
+                                            <input type="email" id="staffEmail" name="email" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="staffFullName">Họ tên</label>
+                                            <input type="text" id="staffFullName" name="fullName" />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="staffPassword">Mật khẩu</label>
+                                            <input type="password" id="staffPassword" name="password" required />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Loại tài khoản *</label>
+                                        <select id="staffAccountType" name="accountType" required onchange="toggleStaffPermissions()">
+                                            <option value="Staff">Nhân viên</option>
+                                            <option value="Shipper">Shipper</option>
+                                        </select>
+                                    </div>
+                                    <div id="staffPermissionsGroup" class="form-group">
+                                        <label>Quyền thao tác</label>
+                                        <div class="checkbox-grid">
+                                            <label><input type="checkbox" name="canManageOrders" /> Đơn hàng</label>
+                                            <label><input type="checkbox" name="canManageInventory" /> Kho hàng</label>
+                                            <label><input type="checkbox" name="canManageSaleOff" /> Giảm giá</label>
+                                            <label><input type="checkbox" name="canViewRevenue" /> Doanh thu</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+                                        <button type="reset" class="btn btn-secondary" id="staffCreateReset">Làm mới</button>
+                                    </div>
+                                    <div class="form-message" id="staffCreateMessage"></div>
+                                </form>
+                            </div>
+
+                            <div class="inventory-card inventory-guidelines">
+                                <h4>Hướng dẫn</h4>
+                                <ul>
+                                    <li>Tài khoản nhân viên có thể được cấp quyền riêng cho từng chức năng.</li>
+                                    <li>Chỉ Super Admin mới có thể tạo và quản lý tài khoản nhân viên.</li>
+                                    <li>Nhân viên có thể đăng nhập và sử dụng các chức năng được cấp quyền.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="table-container" style="margin-top: 24px;">
+                            <table class="admin-table" id="staffTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Tên đăng nhập</th>
+                                        <th>Email</th>
+                                        <th>Họ tên</th>
+                                        <th>Loại</th>
+                                        <th>Quyền</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="8" class="loading">Đang tải danh sách nhân viên...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (canManageOrders)
+            {
+            <!-- Feedbacks Panel -->
+            <div id="feedbacks" class="admin-panel">
+                <h3>Góp ý</h3>
+                <div class="panel-content">
+                    <div class="table-container">
+                        <table class="admin-table" id="feedbacksTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Khách hàng</th>
+                                    <th>Email</th>
+                                    <th>Loại</th>
+                                    <th>Đánh giá</th>
+                                    <th>Nội dung</th>
+                                    <th>Ngày gửi</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" class="loading">Đang tải dữ liệu...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            }
+
+            <!-- Settings Panel -->
+            <div id="settings" class="admin-panel">
+                <h3>Cài đặt</h3>
+                <div class="panel-content">
+                    <div class="settings-section">
+                        <h4>Thông tin admin</h4>
+                        <div class="settings-info">
+                            <p>Tên đăng nhập: <strong>@Session["AdminName"]</strong></p>
+                            <p>Họ tên: <strong>@Session["AdminFullName"]</strong></p>
+                            <p>Vai trò: <strong>@Session["Role"]</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Order Detail Modal -->
+<div id="orderDetailModal" class="modal" style="display:none;">
+    <div class="modal-content order-detail-modal-content">
+        <div class="modal-header">
+            <h3>Chi tiết đơn hàng</h3>
+            <span class="close" onclick="closeOrderDetailModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label><strong>Mã đơn:</strong></label>
+                <p id="odOrderNumber">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Khách hàng:</strong></label>
+                <p id="odCustomerName">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Email:</strong></label>
+                <p id="odCustomerEmail">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Số điện thoại:</strong></label>
+                <p id="odCustomerPhone">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Địa chỉ:</strong></label>
+                <p id="odCustomerAddress">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Ngày đặt:</strong></label>
+                <p id="odCreatedAt">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Phương thức thanh toán:</strong></label>
+                <p id="odPaymentMethod">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Trạng thái thanh toán:</strong></label>
+                <p id="odPaymentStatus">-</p>
+            </div>
+            <div id="paymentProofSection" style="display:none;" class="form-group">
+                <label><strong>Ảnh chứng từ thanh toán:</strong></label>
+                <div>
+                    <a id="odPaymentProofLink" href="#" target="_blank">
+                        <img id="odPaymentProofImage" src="" alt="Payment Proof" style="max-width: 300px; border: 1px solid #ddd; border-radius: 6px;" />
+                    </a>
+                </div>
+            </div>
+            <div class="table-container" style="margin-top: 20px;">
+                <table class="admin-table" id="orderDetailItemsTable">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Size</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderDetailTable">
+                        <tr>
+                            <td colspan="5" class="loading">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="order-summary-section" style="margin-top: 20px; padding: 16px; background: #f8f9fa; border-radius: 8px;">
+                <div class="order-summary-row" style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span><strong>Tạm tính:</strong></span>
+                    <span id="odSubtotal">0₫</span>
+                </div>
+                <div class="order-summary-row" id="odShippingRow" style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span><strong>Phí ship:</strong></span>
+                    <span id="odShippingFee">0₫</span>
+                </div>
+                <div class="order-summary-row" id="odDiscountRow" style="display: none; justify-content: space-between; margin-bottom: 8px; color: #28a745;">
+                    <span><strong>Mã giảm giá (<span id="odVoucherCode">-</span>):</strong></span>
+                    <span id="odDiscountAmount">-0₫</span>
+                </div>
+                <div class="order-summary-row" style="display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 2px solid #dee2e6;">
+                    <span><strong style="font-size: 18px;">Tổng tiền:</strong></span>
+                    <span id="odTotalAmount" style="font-size: 20px; font-weight: bold; color: var(--admin-primary);">0₫</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-success" onclick="approveOrder(currentOrderId)">Duyệt</button>
+            <button class="btn btn-danger" onclick="rejectOrder(currentOrderId)">Từ chối</button>
+            <button class="btn btn-secondary" onclick="closeOrderDetailModal()">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<!-- Revenue Modal -->
+<div id="revenueModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Chi tiết doanh thu</h3>
+            <span class="close" onclick="closeRevenueModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="revenue-summary-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4 id="revToday">0₫</h4>
+                        <p>Hôm nay</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4 id="revMonth">0₫</h4>
+                        <p>Tháng này</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h4 id="revTotal">0₫</h4>
+                        <p>Tổng doanh thu</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeRevenueModal()">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Reply Modal -->
+<div id="feedbackReplyModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Phản hồi feedback</h3>
+            <span class="close" onclick="closeFeedbackReplyModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label><strong>Khách hàng:</strong></label>
+                <p id="feedbackReplyCustomerName">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Email:</strong></label>
+                <p id="feedbackReplyEmail">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Nội dung feedback:</strong></label>
+                <p id="feedbackReplyMessage" style="background: #f8f9fa; padding: 12px; border-radius: 6px;">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Trạng thái:</strong></label>
+                <p id="feedbackReplyStatus" style="color: #6b7280;">Chưa có phản hồi.</p>
+            </div>
+            <div id="feedbackReplyExisting" style="display:none;" class="form-group">
+                <label><strong>Phản hồi hiện tại:</strong></label>
+                <p id="feedbackReplyCurrent" style="background: #e8f5e8; padding: 12px; border-radius: 6px; color: #388e3c;">-</p>
+            </div>
+            <div class="form-group">
+                <label for="feedbackReplyText"><strong>Phản hồi mới:</strong></label>
+                <textarea id="feedbackReplyText" rows="4" placeholder="Nhập nội dung phản hồi..."></textarea>
+            </div>
+            <div id="feedbackReplyMessageEl" class="form-message"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="submitFeedbackReply()">Gửi phản hồi</button>
+            <button class="btn btn-secondary" onclick="closeFeedbackReplyModal()">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<!-- Variant Modal -->
+<div id="variantModal" class="modal" style="display:none;">
+    <div class="modal-content variant-modal-content">
+        <div class="modal-header">
+            <h3>Quản lý biến thể sản phẩm</h3>
+            <span class="close" onclick="closeVariantModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label><strong>Sản phẩm:</strong></label>
+                <p id="variantProductName">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>ID:</strong></label>
+                <p id="variantProductId">-</p>
+            </div>
+            <div class="table-container">
+                <table class="admin-table" id="variantTable">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Tồn kho hiện tại</th>
+                            <th>Tồn kho mới</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" class="loading">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeVariantModal()">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<!-- Stock Update Modal -->
+<div id="stockUpdateModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Cập nhật tồn kho</h3>
+            <span class="close" onclick="closeStockUpdateModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="currentStock"><strong>Tồn kho hiện tại:</strong></label>
+                <input type="number" id="currentStock" readonly style="background: #f8f9fa;" />
+            </div>
+            <div class="form-group">
+                <label for="newStock"><strong>Tồn kho mới:</strong></label>
+                <input type="number" id="newStock" min="0" required />
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="updateStock()">Cập nhật</button>
+            <button class="btn btn-secondary" onclick="closeStockUpdateModal()">Hủy</button>
+        </div>
+    </div>
+</div>
+
+<!-- Sale Program Modal -->
+<div id="saleProgramModal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Thiết lập chương trình sale</h3>
+            <span class="close" onclick="closeSaleProgramModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label><strong>Sản phẩm:</strong></label>
+                <p id="saleProgramProductName">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>ID:</strong></label>
+                <p id="saleProgramProductId">-</p>
+            </div>
+            <div class="form-group">
+                <label><strong>Giá hiện tại:</strong></label>
+                <p id="saleProgramCurrentPrice">-</p>
+            </div>
+            <input type="hidden" id="saleProgramProductIdInput" />
+            <div class="form-group">
+                <label for="saleProgramDiscountPercent"><strong>Phần trăm giảm giá (%):</strong></label>
+                <input type="number" id="saleProgramDiscountPercent" min="0" max="100" step="0.01" required />
+            </div>
+            <div class="form-group">
+                <label for="saleProgramStartDate"><strong>Ngày bắt đầu:</strong></label>
+                <input type="date" id="saleProgramStartDate" />
+            </div>
+            <div class="form-group">
+                <label for="saleProgramEndDate"><strong>Ngày kết thúc:</strong></label>
+                <input type="date" id="saleProgramEndDate" />
+            </div>
+            <div class="form-group">
+                <label for="saleProgramDescription"><strong>Mô tả:</strong></label>
+                <textarea id="saleProgramDescription" rows="3" placeholder="Mô tả ngắn về chương trình sale..."></textarea>
+            </div>
+            <div id="saleProgramMessageEl" class="form-message"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="submitSaleProgram()">Áp dụng</button>
+            <button class="btn btn-secondary" onclick="closeSaleProgramModal()">Hủy</button>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/admin.js")"></script>
+}

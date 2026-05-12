@@ -1,0 +1,78 @@
+@{
+    ViewBag.Title = "X&#225;c nh&#7853;n &#273;&#417;n h&#224;ng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = string.Empty;
+    var orderNumber = ViewBag.OrderNumber as string ?? "";
+    var paymentMethod = (ViewBag.PaymentMethod as string ?? "cod").ToLower();
+}
+
+@Html.Partial("_HeaderNav")
+
+<main class="checkout-container" style="max-width: 900px; margin: 120px auto 40px; padding: 60px 40px; min-height: calc(100vh - 200px);">
+    <div class="checkout-wrapper" style="text-align:center; background: #fff; border-radius: 16px; padding: 48px 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+        <div style="width: 80px; height: 80px; margin: 0 auto 24px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <h1 style="margin-bottom: 16px; font-size: 32px; font-weight: 700; color: #000; letter-spacing: -0.5px;">C&#7843;m &#417;n b&#7841;n &#273;&#227; &#273;&#7863;t h&#224;ng!</h1>
+        <p style="margin-bottom: 8px; color: #666; font-size: 16px;">M&#227; &#273;&#417;n h&#224;ng c&#7911;a b&#7841;n:</p>
+        <p style="font-size: 28px; font-weight: 700; margin-bottom: 32px; color: #000; letter-spacing: 1px;">@orderNumber</p>
+
+        <div style="background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 32px; text-align: left; max-width: 500px; margin-left: auto; margin-right: auto;">
+            <p style="margin-bottom: 8px; color: #666; font-size: 14px;">
+                Ph&#432;&#417;ng th&#7913;c thanh to&#225;n:
+            </p>
+            <p style="font-size: 18px; font-weight: 600; color: #000; margin: 0;">
+                @if (paymentMethod == "bank")
+                {
+                    @Html.Raw("Chuy&#7875;n kho&#7843;n ng&#226;n h&#224;ng")
+                }
+                else
+                {
+                    @Html.Raw("Thanh to&#225;n khi nh&#7853;n h&#224;ng (COD)")
+                }
+            </p>
+        </div>
+
+        <p style="margin-bottom: 16px; color: #666; font-size: 16px; line-height: 1.6;">
+            Ch&#250;ng t&#244;i s&#7869; li&#234;n h&#7879; v&#224; x&#7917; l&#253; &#273;&#417;n h&#224;ng trong th&#7901;i gian s&#7899;m nh&#7845;t.
+        </p>
+        @if (paymentMethod == "bank")
+        {
+            <p style="margin-bottom: 40px; color: #2563eb; font-size: 15px; line-height: 1.5;">
+                Ch&#250;ng t&#244;i &#273;&#227; nh&#7853;n &#273;&#432;&#7907;c &#7843;nh ch&#7913;ng t&#7915; chuy&#7875;n kho&#7843;n. Admin s&#7869; x&#225;c nh&#7853;n v&#224; duy&#7879;t &#273;&#417;n trong gi&#7901; l&#224;m vi&#7879;c.
+            </p>
+        }
+        else
+        {
+            <p style="margin-bottom: 40px; color: #6b7280; font-size: 15px;">
+                Vui l&#242;ng chu&#7849;n b&#7883; ti&#7873;n m&#7863;t khi nh&#7853;n h&#224;ng &#273;&#7875; thanh to&#225;n cho nh&#226;n vi&#234;n giao h&#224;ng.
+            </p>
+        }
+
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <a href="@Url.Action("SanPhamTrungBay","Home")" class="btn-primary" style="display:inline-block;padding:16px 32px;background:#000;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;transition:all 0.3s ease;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+                Ti&#7871;p t&#7909;c mua s&#7855;m
+            </a>
+            <a href="@Url.Action("User","Home")" class="btn-secondary" style="display:inline-block;padding:16px 32px;border:2px solid #000;border-radius:8px;text-decoration:none;color:#000;font-weight:600;font-size:16px;transition:all 0.3s ease;background:transparent;">
+                Xem &#273;&#417;n h&#224;ng c&#7911;a t&#244;i
+            </a>
+        </div>
+    </div>
+</main>
+
+<style>
+    .btn-primary:hover {
+        background: #1a1a1a !important;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+.btn-secondary:hover {
+        background: #000 !important;
+        color: #fff !important;
+        transform: translateY(-2px);
+    }
+</style>
+
+

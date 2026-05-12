@@ -1,0 +1,170 @@
+@{
+    ViewBag.Title = "Shipper Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/admin.css" rel="stylesheet" />
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>Shipper Dashboard</h1>
+        <div class="admin-user-info">
+            <span>Xin chào, @Session["AdminFullName"]</span>
+            <a href="/Home/Logout" class="btn btn-danger">Đăng xuất</a>
+        </div>
+    </div>
+
+    <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="pending">Đơn chờ giao</button>
+        <button class="tab-btn" data-tab="delivering">Đang giao</button>
+        <button class="tab-btn" data-tab="completed">Đã giao</button>
+        <button class="tab-btn" data-tab="rejected">Đã từ chối</button>
+    </div>
+
+    <div class="admin-content">
+        <div id="pending-orders" class="tab-content active">
+            <h2>Đơn hàng chờ giao</h2>
+            <div class="orders-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Số tiền</th>
+                            <th>Số tiền thu</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-orders-body">
+                        <tr>
+                            <td colspan="7" class="text-center">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="delivering-orders" class="tab-content">
+            <h2>Đơn hàng đang giao</h2>
+            <div class="orders-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Số tiền</th>
+                            <th>Số tiền thu</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="delivering-orders-body">
+                        <tr>
+                            <td colspan="7" class="text-center">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="completed-orders" class="tab-content">
+            <h2>Đơn hàng đã giao</h2>
+            <div class="orders-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Số tiền</th>
+                            <th>Ngày giao</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="completed-orders-body">
+                        <tr>
+                            <td colspan="6" class="text-center">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="rejected-orders" class="tab-content">
+            <h2>Đơn hàng đã từ chối</h2>
+            <div class="orders-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Địa chỉ</th>
+                            <th>Số tiền</th>
+                            <th>Lý do từ chối</th>
+                            <th>Ngày từ chối</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rejected-orders-body">
+                        <tr>
+                            <td colspan="6" class="text-center">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Reject Order -->
+<div id="rejectOrderModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Từ chối đơn hàng</h3>
+            <span class="close" onclick="closeRejectModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="rejectOrderForm">
+                <input type="hidden" id="rejectOrderId" />
+                <div class="form-group">
+                    <label>Lý do từ chối <span class="text-danger">*</span></label>
+                    <textarea id="rejectReason" class="form-control" rows="4" required placeholder="Nhập lý do từ chối đơn hàng..."></textarea>
+                </div>
+                <div class="form-group text-right">
+                    <button type="button" class="btn btn-secondary" onclick="closeRejectModal()">Hủy</button>
+                    <button type="submit" class="btn btn-danger">Xác nhận từ chối</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Complete Delivery -->
+<div id="completeDeliveryModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Xác nhận giao hàng thành công</h3>
+            <span class="close" onclick="closeCompleteModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="completeDeliveryForm">
+                <input type="hidden" id="completeOrderId" />
+                <div class="form-group">
+                    <label>Ảnh chứng từ giao hàng <span class="text-danger">*</span></label>
+                    <input type="file" id="deliveryProof" class="form-control" accept="image/*" required />
+                    <small class="text-muted">Vui lòng upload ảnh chứng từ đã giao hàng thành công</small>
+                    <div id="proofPreview" style="margin-top: 10px;"></div>
+                </div>
+                <div class="form-group text-right">
+                    <button type="button" class="btn btn-secondary" onclick="closeCompleteModal()">Hủy</button>
+                    <button type="submit" class="btn btn-success">Xác nhận giao hàng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/shipper.js"></script>
+

@@ -1,0 +1,974 @@
+@using System.Collections.Generic
+@using System.Linq
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    Response.Charset = "utf-8";
+    Response.ContentEncoding = System.Text.Encoding.UTF8;
+    
+    ViewBag.ActiveNav = "SHOP";
+    var isCartCheckout = ViewBag.IsCartCheckout ?? false;
+    var cartSubtotal = ViewBag.CartSubtotal ?? 0m;
+    var cartItems = ViewBag.CartItems as List<object> ?? new List<object>();
+    var productId = ViewBag.ProductId ?? 0;
+    var productName = ViewBag.ProductName ?? "";
+    var productPrice = ViewBag.ProductPrice ?? 0m;
+    var productSize = ViewBag.ProductSize ?? "";
+    var productQuantity = ViewBag.ProductQuantity ?? 1;
+    var voucherList = (ViewBag.Vouchers as IEnumerable<IDictionary<string, string>>) ?? Enumerable.Empty<IDictionary<string, string>>();
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>@ViewBag.Title</title>
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 90px auto 50px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .checkout-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .order-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-item.total {
+            font-weight: bold;
+            font-size: 18px;
+            color: #dc3545;
+            border-top: 2px solid #ddd;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+        
+        .summary-item.discount {
+            color: #28a745;
+            font-weight: 500;
+        }
+        
+        .summary-line {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .customer-info {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        
+        .checkout-payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .checkout-payment-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-payment-option:hover {
+            border-color: #5b8bf7;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        
+        .checkout-payment-option.selected {
+            border-color: #1a73e8;
+            background: #f5f9ff;
+            box-shadow: 0 8px 20px rgba(26,115,232,0.15);
+        }
+        
+        .checkout-payment-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #007bff;
+        }
+        
+        .checkout-payment-info {
+            flex: 1;
+        }
+        
+        .checkout-payment-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .checkout-payment-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .checkout-payment-icon {
+            font-size: 24px;
+            color: #1a73e8;
+        }
+        
+        .voucher-section {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .voucher-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .voucher-input-group input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .voucher-input-group button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .voucher-input-group button:hover {
+            background-color: #0056b3;
+        }
+        
+        .voucher-message {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        .voucher-message.success {
+            color: #28a745;
+        }
+        
+        .voucher-message.error {
+            color: #dc3545;
+        }
+
+        .available-vouchers {
+            margin-top: 12px;
+        }
+
+        .available-vouchers__title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .voucher-badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .voucher-badge {
+            border: 1px dashed #0d6efd;
+            background: #f0f6ff;
+            color: #0d6efd;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .voucher-badge:hover {
+            background: #0d6efd;
+            color: #fff;
+        }
+        
+        .bank-transfer-details {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f1f8e9 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 2px solid #c3e6cb;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.1);
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @@keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .qr-code-section {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .qr-code-section h4 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .qr-code-section img {
+            max-width: 300px;
+            border: 3px solid #4caf50;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .qr-code-section img:hover {
+            transform: scale(1.05);
+        }
+        
+        .payment-proof-section {
+            margin-top: 15px;
+        }
+        
+        .payment-proof-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .payment-proof-section input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .payment-proof-preview {
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .payment-proof-preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .confirm-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .confirm-button:hover {
+            background-color: #218838;
+        }
+        
+        .confirm-button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            font-weight: 500;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification.success {
+            background-color: #28a745;
+        }
+        
+        .notification.error {
+            background-color: #dc3545;
+        }
+        
+        @@keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+@Html.Partial("_HeaderNav")
+    <div class="checkout-container">
+        <h1 class="checkout-title">Thanh toán</h1>
+        
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h3>Thông tin đơn hàng</h3>
+            <div id="paymentOrderItems">
+                @* Removed server-side rendering to avoid RuntimeBinderException *@
+                        <div class="summary-item">
+                    <span>Đang tải thông tin đơn hàng...</span>
+                    </div>
+            </div>
+            <div class="summary-item">
+                <span>Tạm tính:</span>
+                <span id="paymentSubtotal">@(isCartCheckout ? String.Format("{0:0,0} đ", cartSubtotal) : "0 đ")</span>
+            </div>
+            <div class="summary-item">
+                <span>Phí giao hàng:</span>
+                <span id="shippingFee">50.000 đ</span>
+            </div>
+            <div id="voucherDiscount" class="summary-item discount" style="display: none;">
+                <span>Mã giảm giá:</span>
+                <span id="discountAmount">-0 đ</span>
+            </div>
+            <div class="summary-item total">
+                <span>Tổng cộng:</span>
+                <span id="paymentTotal">@(isCartCheckout ? String.Format("{0:0,0} đ", cartSubtotal + 50000) : "0 đ")</span>
+            </div>
+        </div>
+
+        <!-- Customer Information -->
+        <div class="customer-info">
+            <h3>Thông tin khách hàng</h3>
+            <div class="form-group">
+                <label for="customerPhone">Số điện thoại *</label>
+                <input type="tel" id="customerPhone" placeholder="Nhập số điện thoại" value="@((ViewBag.CustomerPhone ?? string.Empty))" required>
+            </div>
+            <div class="form-group">
+                <label for="customerName">Họ tên</label>
+                <input type="text" id="customerName" placeholder="Nhập họ tên" value="@((ViewBag.CustomerName ?? string.Empty))">
+            </div>
+            <div class="form-group">
+                <label for="customerAddress">Địa chỉ giao hàng</label>
+                <input type="text" id="customerAddress" placeholder="Nhập địa chỉ giao hàng" value="@((ViewBag.CustomerAddress ?? string.Empty))">
+            </div>
+        </div>
+
+        <!-- Voucher Section -->
+        <div class="voucher-section">
+            <h4>Mã giảm giá</h4>
+            <div class="voucher-input-group">
+                <input type="text" id="voucherCode" placeholder="Nhập mã giảm giá (nếu có)">
+                <button type="button" id="applyVoucher">Áp dụng</button>
+            </div>
+            @if (voucherList.Any())
+            {
+                <div class="available-vouchers">
+                    <p class="available-vouchers__title">Chọn nhanh:</p>
+                    <div class="voucher-badge-list">
+                        @foreach (var voucher in voucherList)
+                        {
+                            var code = voucher.TryGetValue("Code", out var c) ? c : string.Empty;
+                            if (string.IsNullOrWhiteSpace(code))
+                            {
+                                continue;
+                            }
+                            var label = voucher.TryGetValue("Label", out var l) ? l : string.Empty;
+                            <button type="button" class="voucher-badge" data-code="@code">
+                                <strong>@code</strong>
+                                <span>@label</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+            }
+            <div id="voucherMessage" class="voucher-message"></div>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="checkout-payment-methods">
+            <h3>Phương thức thanh toán</h3>
+            
+            <div class="checkout-payment-option" onclick="selectPaymentMethod('cod')">
+                <input type="radio" name="paymentMethod" value="cod" id="codPayment" checked>
+                <div class="checkout-payment-info">
+                    <div class="checkout-payment-title">Thanh toán khi nhận hàng (COD)</div>
+                    <div class="checkout-payment-desc">Thanh toán bằng tiền mặt khi nhận hàng. Phí ship 50.000đ</div>
+                </div>
+                <div class="checkout-payment-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+            
+            <div class="checkout-payment-option" onclick="selectPaymentMethod('bank')">
+                <input type="radio" name="paymentMethod" value="bank" id="bankPayment">
+                <div class="checkout-payment-info">
+                    <div class="checkout-payment-title">Chuyển khoản ngân hàng</div>
+                    <div class="checkout-payment-desc">Chuyển khoản qua QR code. Cần upload ảnh chứng minh thanh toán</div>
+                </div>
+                <div class="checkout-payment-icon">
+                    <i class="fas fa-university"></i>
+                    </div>
+            </div>
+
+            <!-- Bank Transfer Details -->
+            <div id="bankTransferDetails" class="bank-transfer-details" style="display: none;">
+                <div class="qr-code-section">
+                    <h4>Mã QR thanh toán</h4>
+                    <img src="@Url.Content("~/Content/image/Qr.jpg")" alt="QR Code thanh toán" />
+                </div>
+                
+                <div class="payment-proof-section">
+                    <label for="paymentProof">Upload ảnh chứng minh đã chuyển khoản *</label>
+                    <input type="file" id="paymentProof" accept="image/*" required>
+                    <div id="paymentProofPreview" class="payment-proof-preview" style="display: none;">
+                        <img id="paymentProofImage" src="" alt="Ảnh chứng minh thanh toán" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirm Button -->
+        <button type="button" id="confirmPayment" class="confirm-button">
+            Xác nhận thanh toán
+        </button>
+    </div>
+
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            const isCartMode = @Html.Raw(Json.Encode(isCartCheckout));
+            const cartItemsData = @Html.Raw(Json.Encode(cartItems));
+            const productId = @productId;
+            const productName = '@Html.Raw(productName)';
+            const productPrice = @productPrice;
+            const productSize = '@Html.Raw(productSize)';
+            const quantity = @productQuantity;
+            const selectedCartIds = '@(ViewBag.CartSelectedIds ?? "")';
+            const shippingFee = 50000;
+
+            document.querySelectorAll('.voucher-badge').forEach(function (badge) {
+                badge.addEventListener('click', function () {
+                    const code = this.dataset.code || '';
+                    const voucherInput = document.getElementById('voucherCode');
+                    if (voucherInput && code) {
+                        voucherInput.value = code;
+                        voucherInput.focus();
+                    }
+                });
+            });
+
+            // DOM elements
+            const orderItemsContainer = document.getElementById('paymentOrderItems');
+            const subtotalElement = document.getElementById('paymentSubtotal');
+            const totalElement = document.getElementById('paymentTotal');
+            const voucherDiscountRow = document.getElementById('voucherDiscount');
+            const discountAmountElement = document.getElementById('discountAmount');
+            const shippingFeeElement = document.getElementById('shippingFee');
+            const voucherCodeInput = document.getElementById('voucherCode');
+            const bankTransferDetails = document.getElementById('bankTransferDetails');
+            const paymentProofInput = document.getElementById('paymentProof');
+            const paymentProofPreview = document.getElementById('paymentProofPreview');
+            const paymentProofImage = document.getElementById('paymentProofImage');
+
+            // Handle payment method change
+            const paymentMethodInputs = document.querySelectorAll('input[name="paymentMethod"]');
+            paymentMethodInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.value === 'bank') {
+                        bankTransferDetails.style.display = 'block';
+                    } else {
+                        bankTransferDetails.style.display = 'none';
+                    }
+                });
+            });
+
+            // Handle payment proof upload
+            if (paymentProofInput) {
+                paymentProofInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            paymentProofImage.src = e.target.result;
+                            paymentProofPreview.style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        paymentProofPreview.style.display = 'none';
+                    }
+                });
+            }
+
+            // Format currency
+            function formatCurrencyVND(amount) {
+                return new Intl.NumberFormat('vi-VN').format(amount) + ' đ';
+            }
+
+            // Show notification
+            function showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+
+            // Select payment method
+            window.selectPaymentMethod = function(method) {
+                const radio = document.querySelector(`input[name="paymentMethod"][value="${method}"]`);
+                if (radio) {
+                    radio.checked = true;
+                    radio.dispatchEvent(new Event('change'));
+                }
+                
+                // Update visual selection
+                document.querySelectorAll('.checkout-payment-option').forEach(pm => {
+                    pm.classList.remove('selected');
+                });
+                radio.closest('.checkout-payment-option').classList.add('selected');
+            };
+
+            // Render cart summary
+            function renderCartSummary(items) {
+                if (!orderItemsContainer || !Array.isArray(items)) {
+                    console.error('Cannot render cart summary: invalid container or items');
+                    return;
+                }
+                
+                if (items.length === 0) {
+                    orderItemsContainer.innerHTML = '<div class="summary-item"><span>Giỏ hàng trống</span></div>';
+                    if (subtotalElement) subtotalElement.textContent = '0 đ';
+                    if (totalElement) totalElement.textContent = '0 đ';
+                    return;
+                }
+
+                let subtotal = 0;
+                const itemsHtml = items.map(item => {
+                    const lineTotal = Number(item.lineTotal) || (Number(item.price) || 0) * (Number(item.quantity) || 1);
+                    subtotal += lineTotal;
+                    const name = (item.name && item.name.trim()) || (item.Name && item.Name.trim()) || '-';
+                    const itemSize = (item.size && item.size.trim()) || (item.Size && item.Size.trim()) || '';
+                    const qty = Number(item.quantity) || Number(item.Quantity) || 1;
+                    return `<div class="summary-item summary-line">
+                                <span>${name} (Size ${itemSize}) x ${qty}</span>
+                            </div>`;
+                }).join('');
+
+                orderItemsContainer.innerHTML = itemsHtml;
+                if (subtotalElement) subtotalElement.textContent = formatCurrencyVND(subtotal);
+                
+                // Update discount if voucher is already applied
+                if (validatedVoucherCode && validatedVoucherInfo) {
+                    updateVoucherDiscount(validatedVoucherCode, validatedVoucherInfo);
+                } else {
+                if (totalElement) totalElement.textContent = formatCurrencyVND(subtotal + shippingFee);
+                }
+            }
+
+            function loadProductData() {
+                fetch(`/Home/ProductJson/${productId}`)
+                    .then(r => r.json())
+                    .then(p => {
+                        if (p && p.success) {
+                            const finalPrice = typeof p.finalPrice === 'number' ? p.finalPrice : (typeof p.price === 'number' ? p.price : 0);
+                            const lineTotal = finalPrice * (quantity || 1);
+                            if (orderItemsContainer) {
+                                orderItemsContainer.innerHTML = `<div class="summary-item summary-line">
+                                    <span>${p.name || '-'} (Size ${productSize || ''}) x ${quantity || 1}</span>
+                                </div>`;
+                            }
+                            if (subtotalElement) subtotalElement.textContent = formatCurrencyVND(lineTotal);
+                            
+                            // Update discount if voucher is already applied
+                            if (validatedVoucherCode && validatedVoucherInfo) {
+                                setTimeout(() => {
+                                    updateVoucherDiscount(validatedVoucherCode, validatedVoucherInfo);
+                                }, 50);
+                            } else {
+                            if (totalElement) totalElement.textContent = formatCurrencyVND(lineTotal + shippingFee);
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading product:', error);
+                    });
+            }
+
+            const applyVoucherBtn = document.getElementById('applyVoucher');
+            if (applyVoucherBtn) {
+                applyVoucherBtn.addEventListener('click', applyVoucher);
+            }
+
+            // Store validated voucher code and discount info
+            let validatedVoucherCode = '';
+            let validatedVoucherInfo = null;
+
+            function updateVoucherDiscount(voucherCode, voucherInfo) {
+                if (!subtotalElement || !totalElement || !discountAmountElement || !voucherDiscountRow) {
+                    console.error('Missing elements for voucher discount update', {
+                        subtotalElement: !!subtotalElement,
+                        totalElement: !!totalElement,
+                        discountAmountElement: !!discountAmountElement,
+                        voucherDiscountRow: !!voucherDiscountRow
+                    });
+                    return;
+                }
+                
+                // Get subtotal from element text - handle format like "1.000.000 đ" or "1000000 đ"
+                const subtotalText = (subtotalElement.textContent || '0 đ').trim();
+                // Remove all non-digit characters (including dots) and parse
+                const subtotal = parseInt(subtotalText.replace(/[^\d]/g, '')) || 0;
+                
+                // Get shipping fee from element or use default
+                const shippingFeeText = shippingFeeElement ? (shippingFeeElement.textContent || '50.000 đ').trim() : '50.000 đ';
+                const currentShippingFee = parseInt(shippingFeeText.replace(/[^\d]/g, '')) || 50000;
+                
+                const baseAmount = subtotal + currentShippingFee;
+                
+                // Use voucher info from API response if available, otherwise use stored info
+                const info = voucherInfo || validatedVoucherInfo;
+                let discountAmount = 0;
+                const code = voucherCode ? voucherCode.toUpperCase().trim() : '';
+                
+                if (!code || !info) {
+                    console.log('No voucher code or info provided');
+                    voucherDiscountRow.style.display = 'none';
+                    updateTotalWithoutDiscount();
+                    return;
+                }
+                
+                // Check minimum order amount
+                if (info.minOrderAmount && baseAmount < info.minOrderAmount) {
+                    console.log('Order amount below minimum:', baseAmount, '<', info.minOrderAmount);
+                    voucherDiscountRow.style.display = 'none';
+                    updateTotalWithoutDiscount();
+                    return;
+                }
+                
+                // Calculate discount based on type
+                if (info.discountType === 'Fixed') {
+                    // Fixed amount discount
+                    discountAmount = Math.min(baseAmount, info.discountValue);
+                } else {
+                    // Percentage discount
+                    discountAmount = Math.round(baseAmount * (info.discountValue / 100));
+                }
+                
+                // Apply maximum discount limit if set
+                if (info.maxDiscountAmount && discountAmount > info.maxDiscountAmount) {
+                    discountAmount = info.maxDiscountAmount;
+                }
+                
+                // Ensure discount doesn't exceed base amount
+                discountAmount = Math.min(discountAmount, baseAmount);
+                
+                console.log('Voucher discount calculation:', {
+                    code,
+                    subtotalText,
+                    subtotal,
+                    shippingFeeText,
+                    currentShippingFee,
+                    baseAmount,
+                    discountAmount
+                });
+                
+                if (discountAmount > 0 && baseAmount > 0) {
+                    const finalTotal = Math.max(0, baseAmount - discountAmount);
+                    discountAmountElement.textContent = '-' + formatCurrencyVND(discountAmount);
+                    voucherDiscountRow.style.display = 'flex';
+                    totalElement.textContent = formatCurrencyVND(finalTotal);
+                    console.log('Discount applied successfully:', {
+                        discountAmount,
+                        finalTotal,
+                        discountDisplay: '-' + formatCurrencyVND(discountAmount),
+                        totalDisplay: formatCurrencyVND(finalTotal)
+                    });
+                } else {
+                    console.log('No discount to apply or invalid base amount', {
+                        discountAmount,
+                        baseAmount
+                    });
+                    voucherDiscountRow.style.display = 'none';
+                    updateTotalWithoutDiscount();
+                }
+            }
+
+            function updateTotalWithoutDiscount() {
+                if (!subtotalElement || !totalElement) return;
+                const subtotalText = subtotalElement.textContent || '0 đ';
+                const subtotal = parseInt(subtotalText.replace(/[^\d]/g, '')) || 0;
+                totalElement.textContent = formatCurrencyVND(subtotal + shippingFee);
+            }
+
+            function applyVoucher() {
+                const voucherCode = voucherCodeInput ? voucherCodeInput.value.trim() : '';
+                const voucherMessage = document.getElementById('voucherMessage');
+
+                if (!voucherCode) {
+                    if (voucherMessage) {
+                        voucherMessage.textContent = 'Vui lòng nhập mã giảm giá';
+                    voucherMessage.className = 'voucher-message error';
+                    }
+                    validatedVoucherCode = '';
+                    if (voucherDiscountRow) voucherDiscountRow.style.display = 'none';
+                    return;
+                }
+
+                if (voucherMessage) {
+                    voucherMessage.textContent = 'Đang kiểm tra mã giảm giá...';
+                    voucherMessage.className = 'voucher-message';
+                }
+
+                fetch('/Home/ValidateVoucher', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `voucherCode=${encodeURIComponent(voucherCode)}`
+                })
+                .then(r => {
+                    if (!r.ok) {
+                        throw new Error(`HTTP error! status: ${r.status}`);
+                    }
+                    return r.json();
+                })
+                .then(data => {
+                    if (data && data.success) {
+                        validatedVoucherCode = voucherCode.toUpperCase();
+                        validatedVoucherInfo = {
+                            discountType: data.discountType || 'Percentage',
+                            discountValue: data.discountValue || 0,
+                            minOrderAmount: data.minOrderAmount || null,
+                            maxDiscountAmount: data.maxDiscountAmount || null,
+                            description: data.description || ''
+                        };
+                        if (voucherMessage) {
+                            voucherMessage.textContent = `✓ ${data.message || 'Mã giảm giá đã được áp dụng'}`;
+                    voucherMessage.className = 'voucher-message success';
+                        }
+                        // Calculate and display discount - use setTimeout to ensure DOM is ready
+                        setTimeout(() => {
+                            updateVoucherDiscount(validatedVoucherCode, validatedVoucherInfo);
+                        }, 100);
+                } else {
+                        validatedVoucherCode = '';
+                        validatedVoucherInfo = null;
+                        if (voucherMessage) {
+                            voucherMessage.textContent = data?.message || 'Mã giảm giá không hợp lệ';
+                            voucherMessage.className = 'voucher-message error';
+                        }
+                        if (voucherDiscountRow) voucherDiscountRow.style.display = 'none';
+                        // Reset total without discount
+                        updateTotalWithoutDiscount();
+                    }
+                })
+                .catch(error => {
+                    console.error('Voucher validation error:', error);
+                    validatedVoucherCode = '';
+                    validatedVoucherInfo = null;
+                    if (voucherMessage) {
+                        voucherMessage.textContent = 'Có lỗi xảy ra khi kiểm tra mã giảm giá';
+                    voucherMessage.className = 'voucher-message error';
+                    }
+                    if (voucherDiscountRow) voucherDiscountRow.style.display = 'none';
+                    // Reset total without discount
+                    updateTotalWithoutDiscount();
+                });
+            }
+
+            const confirmPaymentBtn = document.getElementById('confirmPayment');
+            if (confirmPaymentBtn) {
+                confirmPaymentBtn.addEventListener('click', confirmPayment);
+            }
+
+            async function confirmPayment() {
+                const phoneInput = document.getElementById('customerPhone');
+                const nameInput = document.getElementById('customerName');
+                const addressInput = document.getElementById('customerAddress');
+                const paymentMethodInput = document.querySelector('input[name="paymentMethod"]:checked');
+                
+                if (!phoneInput || !paymentMethodInput) {
+                    showNotification('Có lỗi xảy ra. Vui lòng tải lại trang.', 'error');
+                    return;
+                }
+
+                const phone = phoneInput.value.trim();
+                const name = nameInput ? nameInput.value.trim() : '';
+                const address = addressInput ? addressInput.value.trim() : '';
+                const paymentMethod = paymentMethodInput.value;
+
+                if (!phone) {
+                    showNotification('Vui lòng nhập số điện thoại', 'error');
+                    return;
+                }
+
+                if (!/^[0-9]{10,11}$/.test(phone)) {
+                    showNotification('Số điện thoại không hợp lệ', 'error');
+                    return;
+                }
+
+                // Check if bank transfer requires payment proof
+                if (paymentMethod === 'bank') {
+                    const paymentProofFile = paymentProofInput ? paymentProofInput.files[0] : null;
+                    if (!paymentProofFile) {
+                        showNotification('Vui lòng upload ảnh chứng minh đã chuyển khoản', 'error');
+                        return;
+                    }
+                }
+
+                // Prepare form data
+                const formData = new FormData();
+                formData.append('customerPhone', phone);
+                formData.append('customerName', name);
+                formData.append('customerAddress', address);
+                formData.append('paymentMethod', paymentMethod);
+                formData.append('voucherCode', validatedVoucherCode); // Only send validated voucher
+
+                // Determine checkout mode and add appropriate data
+                const isCartCheckoutMode = isCartMode && selectedCartIds;
+                if (isCartCheckoutMode) {
+                    formData.append('fromCart', 'true');
+                    formData.append('selectedCartIds', selectedCartIds);
+                } else {
+                    formData.append('productId', productId);
+                    formData.append('quantity', quantity);
+                    formData.append('size', productSize);
+                }
+
+                // Add payment proof if bank transfer
+                if (paymentMethod === 'bank' && paymentProofInput && paymentProofInput.files[0]) {
+                    formData.append('paymentProof', paymentProofInput.files[0]);
+                }
+
+                try {
+                    confirmPaymentBtn.disabled = true;
+                    confirmPaymentBtn.textContent = 'Đang xử lý...';
+
+                    const response = await fetch('/Home/Checkout', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        showNotification('Đặt hàng thành công!', 'success');
+                        
+                        // Redirect based on payment method
+                        setTimeout(() => {
+                        if (paymentMethod === 'bank') {
+                                window.location.href = `/Home/BankPayment?orderNumber=${result.orderNumber}`;
+                        } else {
+                                window.location.href = `/Home/OrderSuccess?orderNumber=${result.orderNumber}&paymentMethod=${paymentMethod}`;
+                        }
+                        }, 1000);
+                    } else {
+                        showNotification(result.message || 'Có lỗi xảy ra khi đặt hàng', 'error');
+                        confirmPaymentBtn.disabled = false;
+                        confirmPaymentBtn.textContent = 'Xác nhận thanh toán';
+                    }
+                } catch (error) {
+                    console.error('Error confirming payment:', error);
+                    showNotification('Có lỗi xảy ra. Vui lòng thử lại.', 'error');
+                    confirmPaymentBtn.disabled = false;
+                    confirmPaymentBtn.textContent = 'Xác nhận thanh toán';
+                }
+            }
+
+            // Initialize checkout
+            if (isCartMode && cartItemsData && cartItemsData.length > 0) {
+                renderCartSummary(cartItemsData);
+            } else if (productId > 0) {
+                loadProductData();
+            } else {
+                if (orderItemsContainer) {
+                    orderItemsContainer.innerHTML = '<div class="summary-item"><span>Không xác định được sản phẩm cần mua.</span></div>';
+                }
+            }
+
+            // Initialize payment method selection
+            selectPaymentMethod('cod');
+        });
+    </script>
+</body>
+</html>

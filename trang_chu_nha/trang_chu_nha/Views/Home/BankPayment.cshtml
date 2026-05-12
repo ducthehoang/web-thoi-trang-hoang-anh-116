@@ -1,0 +1,50 @@
+@{
+    ViewBag.Title = "Thanh to&#225;n ng&#226;n h&#224;ng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = string.Empty;
+    var orderNumber = ViewBag.OrderNumber as string ?? "";
+}
+
+@Html.Partial("_HeaderNav")
+
+<main class="checkout-container" style="max-width: 900px; margin: 120px auto 40px; padding: 60px 40px; min-height: calc(100vh - 200px);">
+    <div class="checkout-wrapper" style="text-align:center; background: #fff; border-radius: 16px; padding: 48px 32px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+        <h1 style="margin-bottom: 16px; font-size: 32px; font-weight: 700; color: #000; letter-spacing: -0.5px;">Thanh to&#225;n b&#7857;ng chuy&#7875;n kho&#7843;n</h1>
+        <p style="margin-bottom: 8px; color: #666; font-size: 16px;">M&#227; &#273;&#417;n h&#224;ng:</p>
+        <p style="font-size: 28px; font-weight: 700; margin-bottom: 32px; color: #000; letter-spacing: 1px;">@orderNumber</p>
+        
+        <div style="background: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <p style="margin-bottom:16px; color: #666; font-size: 16px; line-height: 1.6;">
+                Vui l&#242;ng qu&#233;t m&#227; QR b&#234;n d&#432;&#7899;i v&#224; chuy&#7875;n kho&#7843;n &#273;&#250;ng n&#7897;i dung <strong style="color: #000;">4EVER_ S&#7889; &#273;i&#7879;n tho&#7841;i</strong>.
+            </p>
+
+            <div class="qr-container" style="display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:24px;">
+                <div class="qr-code" style="background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <img src="/Content/images/qr_mbbank.png" alt="MB Bank QR Code" style="max-width:220px; border-radius: 8px; margin-bottom: 16px;">
+                    <p style="margin: 8px 0; color: #666; font-size: 14px;">S&#7889; t&#224;i kho&#7843;n: <strong style="color: #000;">1234567890</strong></p>
+                    <p style="margin: 8px 0; color: #666; font-size: 14px;">Ch&#7911; t&#224;i kho&#7843;n: <strong style="color: #000;">4EVER FASHION</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-bottom: 40px; color: #666; font-size: 16px; line-height: 1.6;">
+            Sau khi ho&#224;n t&#7845;t chuy&#7875;n kho&#7843;n, b&#7841;n b&#7845;m n&#250;t <strong style="color: #000;">&quot;T&#244;i &#273;&#227; thanh to&#225;n xong&quot;</strong> &#273;&#7875; xem h&#243;a &#273;&#417;n.
+        </p>
+
+        <a href="@Url.Action("OrderSuccess","Home", new { orderNumber = orderNumber, paymentMethod = "bank" })"
+           class="btn-primary"
+           style="display:inline-block;padding:16px 32px;background:#000;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;transition:all 0.3s ease;box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
+            T&#244;i &#273;&#227; thanh to&#225;n xong
+        </a>
+    </div>
+</main>
+
+<style>
+    .btn-primary:hover {
+        background: #1a1a1a !important;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+</style>
+
+

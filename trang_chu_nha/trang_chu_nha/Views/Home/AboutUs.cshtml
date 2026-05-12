@@ -1,0 +1,82 @@
+﻿
+@{
+    ViewBag.Title = "AboutUs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = "ABOUT";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/about_us.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<main class="main-content">
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-bg-wrapper">
+            <div class="hero-arc"></div>
+            <div class="hero-models">
+                <!-- Fallback nếu không có hình models, sử dụng hình có sẵn -->
+                <img src="~/Content/image/barr2.png" alt="4EVER Models" class="hero-models-image" />
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">4EVER</h1>
+            <p class="hero-subtitle">Thương hiệu thời trang trẻ trung, năng động với phong cách hiện đại</p>
+            <p class="hero-description">Chúng tôi cam kết mang đến những sản phẩm chất lượng cao, phù hợp với mọi phong cách sống</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <!-- First Row: Image Left, Text Right -->
+        <div class="content-row">
+            <div class="content-image">
+                <img src="~/Content/image/4ever.png" alt="About 4EVER" />
+            </div>
+            <div class="content-text">
+                <h2>Về Thương Hiệu 4EVER</h2>
+                <p>4EVER được thành lập với sứ mệnh mang đến những sản phẩm thời trang chất lượng cao, phù hợp với phong cách sống hiện đại của giới trẻ Việt Nam.</p>
+                <p>Chúng tôi tin rằng thời trang không chỉ là cách thể hiện cá tính mà còn là công cụ giúp bạn tự tin hơn trong cuộc sống hàng ngày.</p>
+                <p>Với đội ngũ thiết kế giàu kinh nghiệm và quy trình sản xuất nghiêm ngặt, mỗi sản phẩm của 4EVER đều được chăm chút từng chi tiết nhỏ nhất.</p>
+            </div>
+        </div>
+
+        <!-- Second Row: Video Left, Text Right -->
+        <div class="content-row">
+            <div class="content-image">
+                <video class="content-video" muted autoplay loop playsinline>
+                    <source src="~/Content/image/aboutUs.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="content-text">
+                <h2>Giá Trị Cốt Lõi</h2>
+                <p><strong>Chất lượng:</strong> Mỗi sản phẩm đều được kiểm tra kỹ lưỡng trước khi đến tay khách hàng.</p>
+                <p><strong>Phong cách:</strong> Thiết kế hiện đại, phù hợp với xu hướng thời trang quốc tế.</p>
+                <p><strong>Dịch vụ:</strong> Cam kết mang đến trải nghiệm mua sắm tốt nhất cho khách hàng.</p>
+                <p><strong>Bền vững:</strong> Hướng đến phát triển bền vững và thân thiện với môi trường.</p>
+            </div>
+        </div>
+
+        <!-- Third Row: Image Left, Text Right -->
+        <div class="content-row">
+            <div class="content-image">
+                <img src="~/Content/image/carr6.png" alt="4EVER Mission" />
+            </div>
+            <div class="content-text">
+                <h2>Sứ Mệnh & Tầm Nhìn</h2>
+                <p><strong>Sứ mệnh:</strong> Trở thành thương hiệu thời trang hàng đầu Việt Nam, mang đến những sản phẩm chất lượng cao với giá cả hợp lý.</p>
+                <p><strong>Tầm nhìn:</strong> Mở rộng thị trường ra khu vực Đông Nam Á và trở thành thương hiệu thời trang được yêu thích nhất.</p>
+                <p><strong>Mục tiêu:</strong> Phục vụ hơn 1 triệu khách hàng trong 5 năm tới và đóng góp tích cực vào sự phát triển của ngành thời trang Việt Nam.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Scroll to Top Button -->
+<button class="scroll-to-top" id="scrollToTop">↑</button>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/about_us.js")"></script>
+}
+

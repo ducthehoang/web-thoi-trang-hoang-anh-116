@@ -1,0 +1,569 @@
+﻿@{
+    ViewBag.Title = "Trang Chủ - Thời Trang Streetwear";
+    ViewBag.ActiveNav = "HOME";
+}
+
+@Html.Partial("_HeaderNav")
+
+
+
+<!-- Main Content -->
+
+<main class="main-content">
+    
+    <!-- Hero Section -->
+
+    <section class="hero-section">
+
+        <!-- Banner Image -->
+
+        <img src="~/Content/image/barr2.png"
+
+             alt="Bộ Sưu Tập Streetwear"
+
+             class="hero-image"
+
+             id="bannerImage" />
+
+
+
+        <!-- Banner Cards -->
+
+        <div class="banner-cards">
+
+            <div class="banner-card active"
+
+                 data-image="barr2.png"
+
+                 style="background-image: url('/Content/image/barr2.png');">
+
+            </div>
+
+            <div class="banner-card"
+
+                 data-image="barr7.png"
+
+                 style="background-image: url('/Content/image/barr7.png');">
+
+            </div>
+
+            <div class="banner-card"
+
+                 data-image="barr9.png"
+
+                 style="background-image: url('/Content/image/barr9.png');">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Featured Collections -->
+
+    <section class="featured-collections">
+
+        <div class="collections-container">
+
+            <!-- Card 1 -->
+
+            <div class="collection-item" style="background: url('/Content/image/carr4.png');">
+
+                <div class="collection-overlay">
+
+                    <h3 class="collection-title">Bộ Sưu Tập Mới</h3>
+
+                    <button class="collection-button">
+
+                        <span class="button-bg"></span>
+
+                        <span class="button-icon">
+
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="button-text">XEM NGAY</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 2 -->
+
+            <div class="collection-item" style="background: url('/Content/image/carr6.png');">
+
+                <div class="collection-overlay">
+
+                    <h3 class="collection-title">Jennie Kim</h3>
+
+                    <button class="collection-button">
+
+                        <span class="button-bg"></span>
+
+                        <span class="button-icon">
+
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="button-text">XEM NGAY</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 3 -->
+
+            <div class="collection-item" style="background: url('/Content/image/carr5.png');">
+
+                <div class="collection-overlay">
+
+                    <h3 class="collection-title">Bộ Sưu Tập Mới</h3>
+
+                    <button class="collection-button">
+
+                        <span class="button-bg"></span>
+
+                        <span class="button-icon">
+
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="button-text">XEM NGAY</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 4 -->
+
+            <div class="collection-item" style="background: url('/Content/image/carr7.png');">
+
+                <div class="collection-overlay">
+
+                    <h3 class="collection-title">Bộ Sưu Tập Mới</h3>
+
+                    <button class="collection-button">
+
+                        <span class="button-bg"></span>
+
+                        <span class="button-icon">
+
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="button-text">XEM NGAY</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Card 5 (Duplicate for seamless loop) -->
+
+            <div class="collection-item" style="background: url('/Content/image/carr4.png');">
+
+                <div class="collection-overlay">
+
+                    <h3 class="collection-title">Bộ Sưu Tập Mới</h3>
+
+                    <button class="collection-button">
+
+                        <span class="button-bg"></span>
+
+                        <span class="button-icon">
+
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+
+                            </svg>
+
+                        </span>
+
+                        <span class="button-text">XEM NGAY</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Products Section -->
+
+    <section class="products-section">
+
+        <h2 class="section-title">Bộ sưu tập mới</h2>
+
+
+
+        <div class="products-grid">
+
+            <!-- Row 1 -->
+
+            <div class="product-item" data-product-id="1">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap1.png" alt="4EVER-CHAN VAY JEAN" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 1</h3>
+
+                    <p class="product-price">790,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="2">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap2.png" alt="CS1 - FNOS CAMO SHORT" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 2</h3>
+
+                    <p class="product-price">890,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="3">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap3.png" alt="CJ2 - CARGO SHORT" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 3</h3>
+
+                    <p class="product-price">1,200,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="4">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap4.png" alt="CJ3 - WIDE JEANS" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 4</h3>
+
+                    <p class="product-price">950,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="5">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/ao10.png" alt="CJ4 - LIGHT JEANS" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 5</h3>
+
+                    <p class="product-price">1,850,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Row 2 -->
+
+            <div class="product-item" data-product-id="6">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap5.png" alt="CJ5 - DENIM JACKET" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 6</h3>
+
+                    <p class="product-price">1,100,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="7">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap6.png" alt="CJ6 - BLACK JEANS" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 7</h3>
+
+                    <p class="product-price">900,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="8">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap7.png" alt="CJ7 - CARGO SKIRT" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 8</h3>
+
+                    <p class="product-price">750,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="9">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap8.png" alt="CJ8 - CARGO SHORTS" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 9</h3>
+
+                    <p class="product-price">650,000₫</p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="product-item" data-product-id="10">
+
+                <div class="product-image">
+
+                    <img src="~/Content/anh_sp/bo_suu_tap9.png" alt="CJ9 - BROWN SHIRT" />
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3 class="product-name">NEW ARRIVAL 4EVER 10</h3>
+
+                    <p class="product-price">800,000₫</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- See More Button for Products -->
+
+        <div class="products-see-more">
+
+            <a class="see-more-button" href="@Url.Action("SanPham","Home")">SEE MORE</a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- About Us Section -->
+
+    <section id="about-us" class="about-us-section">
+
+        <div class="about-container">
+
+            <!-- Left Column - Image -->
+
+            <div class="about-image-column">
+
+                <div class="about-image">
+
+                    <img src="~/Content/image/about2.jpg" alt="About FNOS Model" />
+
+                    <div class="about-overlay">
+
+                        <h2 class="about-title">ABOUT US</h2>
+
+                        <button class="about-button" onclick="location.href='@Url.Action("AboutUs","Home")'">SEE MORE</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Right Column - Content -->
+
+            <div class="about-content-column">
+
+                <div class="about-content">
+
+                    <h3 class="brand-name">4EVER®</h3>
+
+                    <p class="brand-slogan">'MẤY CON GÀ NÓ BIẾT GÌ ĐÂU EM ?!'</p>
+
+
+
+                    <div class="about-text">
+
+                        <p>4EVER là một thương hiệu thời trang với sứ mệnh trở thành thương hiệu hàng đầu về quần jean và sản phẩm streetwear chất lượng cao, phù hợp cho những người yêu thích thời trang đường phố.</p>
+
+
+
+                        <p>Triết lý của 4EVER là khuyến khích khách hàng là chính mình, tìm thấy phiên bản tốt nhất của bản thân và lan tỏa thông điệp tích cực.</p>
+
+                    </div>
+
+
+
+                    <div class="contact-info">
+
+                        <p>151/59 Đ. Lê Văn Tiên , khu phố Đông Chiêu, Dĩ An, Bình Dương, Việt Nam</p>
+
+                        <p>Bọn tao không ship đi đâu hết muốn mua tự đến mà mua !!!</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- Scroll to Top Button -->
+
+<button class="scroll-to-top" id="scrollToTop">↑</button>
+
+
+
+<script>
+
+// Product click handler
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    const productItems = document.querySelectorAll('.product-item[data-product-id]');
+
+    
+
+    productItems.forEach(item => {
+
+        item.addEventListener('click', function() {
+
+            const productId = this.getAttribute('data-product-id');
+
+            if (productId) {
+
+                // Redirect to ChiTietSanPham with the product ID
+
+                window.location.href = '@Url.Action("ChiTietSanPham", "Home")' + '?id=' + productId;
+
+            }
+
+        });
+
+        
+
+        // Add cursor pointer style
+
+        item.style.cursor = 'pointer';
+
+    });
+
+});
+
+</script>
+

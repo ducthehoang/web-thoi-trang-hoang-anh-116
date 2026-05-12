@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "Sản Phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.ActiveNav = "C&#7916;A H&#192;NG";
+}
+
+<link rel="stylesheet" href="@Url.Content("~/Content/sanpham.css")" />
+
+@Html.Partial("_HeaderNav")
+
+<main class="main-content">
+    <section class="products-section">
+        <div class="products-container">
+            <h2 class="section-title">Gian Hàng 4EVER</h2>
+
+            <!-- Filter - original selects with enhanced option style -->
+            <div class="filter-section">
+                <div class="filter-container">
+                    <div class="filter-sidebar">
+                        <h4 class="filter-title">Bộ lọc</h4>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Giá</label>
+                            <select id="priceFilter" class="filter-select">
+                                <option value="">Tất cả</option>
+                                <option value="0-500000">Dưới 500,000₫</option>
+                                <option value="500000-1000000">500,000₫ - 1,000,000₫</option>
+                                <option value="1000000-2000000">1,000,000₫ - 2,000,000₫</option>
+                                <option value="2000000-9999999">Trên 2,000,000₫</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Danh mục</label>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="">Tất cả</option>
+                                <option value="áo">Áo</option>
+                                <option value="quần">Quần</option>
+                                <option value="váy">Váy</option>
+                                <option value="phụ kiện">Phụ kiện</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Sắp xếp</label>
+                            <select id="sortFilter" class="filter-select">
+                                <option value="default">Mặc định</option>
+                                <option value="price-low">Giá tăng dần</option>
+                                <option value="price-high">Giá giảm dần</option>
+                                <option value="name-asc">Tên A-Z</option>
+                                <option value="name-desc">Tên Z-A</option>
+                            </select>
+                        </div>
+
+                        <button id="resetFilter" class="reset-filter-btn">Đặt lại</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+            <style>
+                .products-grid .product-item { position: relative; }
+                .favorite-btn { position:absolute; top:10px; right:10px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#ffffffcc; border:1px solid #e5e7eb; cursor:pointer; transition:.2s; }
+                .favorite-btn:hover { transform: scale(1.05); }
+                .favorite-btn svg { width:20px; height:20px; color:#9ca3af; fill: transparent; }
+                .favorite-btn.active svg { color:#e11d48; fill:#e11d48; }
+            </style>
+            
+            <!-- Pagination directly under products grid -->
+            <div class="pagination-container" id="paginationContainer">
+                <div class="pagination-inner">
+                    <button id="prevBtn" class="pagination-btn" aria-label="Trang trước">←</button>
+                    <div id="paginationNumbers" class="pagination-numbers"></div>
+                    <button id="nextBtn" class="pagination-btn" aria-label="Trang sau">→</button>
+                </div>
+                <div id="paginationInfo" class="pagination-info"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section scripts {
+    <script src="@Url.Content("~/Scripts/sanpham.js")"></script>
+}
+

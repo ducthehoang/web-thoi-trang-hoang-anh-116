@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/style.css" rel="stylesheet" type="text/css" />
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body style="--header-h: 80px;">
+    @RenderBody()
+
+    <!-- Shared Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Company Info -->
+            <div class="footer-section">
+                <h3>4EVER</h3>
+                <p>Ch&#250;ng t&#244;i l&#224; &#273;&#7897;i ng&#361; thi&#7871;t k&#7871; v&#224; ph&#225;t tri&#7875;n t&#7841;o ra nh&#7919;ng s&#7843;n ph&#7849;m th&#7901;i trang ch&#7845;t l&#432;&#7907;ng cao, ph&#249; h&#7907;p v&#7899;i phong c&#225;ch hi&#7879;n &#273;&#7841;i.</p>
+                <div class="contact-info">
+                    <div><strong>&#272;&#7882;A CH&#7880;:</strong> 123 &#272;&#432;&#7901;ng ABC, Qu&#7853;n 1, TP.HCM</div>
+                    <div><strong>&#272;I&#7878;N THO&#7840;I:</strong> (028) 1234 5678</div>
+                    <div><strong>EMAIL:</strong> contact@4ever.com</div>
+                </div>
+            </div>
+            
+            <!-- Customer Care -->
+            <div class="footer-section">
+                <h3>Ch&#259;m s&#243;c kh&#225;ch h&#224;ng</h3>
+                <ul>
+                    <li><a href="#">&#193;o thun</a></li>
+                    <li><a href="#">Qu&#7847;n jean</a></li>
+                    <li><a href="#">V&#225;y</a></li>
+                    <li><a href="#">Ph&#7909; ki&#7879;n</a></li>
+                    <li><a href="#">Th&#7901;i trang</a></li>
+                </ul>
+            </div>
+            
+            <!-- Information -->
+            <div class="footer-section">
+                <h3>Th&#244;ng tin</h3>
+                <ul>
+                    <li><a href="@Url.Action("AboutUs","Home")">V&#7873; ch&#250;ng t&#244;i</a></li>
+                    <li><a href="@Url.Action("Contact","Home")">Li&#234;n h&#7879;</a></li>
+                    <li><a href="#">&#272;&#417;n h&#224;ng c&#7911;a t&#244;i</a></li>
+                    <li><a href="#">&#272;i&#7873;u kho&#7843;n &amp; &#272;i&#7873;u ki&#7879;n</a></li>
+                    <li><a href="#">&#272;&#7893;i tr&#7843; &amp; Ho&#224;n ti&#7873;n</a></li>
+                </ul>
+            </div>
+            
+            <!-- Newsletter -->
+            <div class="footer-section">
+                <div class="newsletter">
+                    <h3>&#272;&#259;ng k&#253; nh&#7853;n tin</h3>
+                    <p>Nh&#7853;n th&#244;ng tin c&#7853;p nh&#7853;t v&#7873; c&#7917;a h&#224;ng m&#7899;i nh&#7845;t v&#224; &#432;u &#273;&#227;i &#273;&#7863;c bi&#7879;t.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Nh&#7853;p email c&#7911;a b&#7841;n" required>
+                        <button type="submit" class="newsletter-btn">&#272;&#258;NG K&#221;</button>
+                    </form>
+                    <div class="social-links">
+                        <a href="#" class="social-link facebook">f</a>
+                        <a href="#" class="social-link twitter">t</a>
+                        <a href="#" class="social-link instagram">i</a>
+                        <a href="#" class="social-link pinterest">p</a>
+                        <a href="#" class="social-link youtube">y</a>
+                        <a href="#" class="social-link linkedin">in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>Copyright &#169; 2024 4EVER. T&#7845;t c&#7843; quy&#7873;n &#273;&#432;&#7907;c b&#7843;o l&#432;u.</p>
+            <div class="payment-methods">
+                <div class="payment-method">VISA</div>
+                <div class="payment-method">MC</div>
+                <div class="payment-method">PP</div>
+                <div class="payment-method">SK</div>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Scripts/scripts.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>
+</html>
+</html>
+</html>
+</html>
